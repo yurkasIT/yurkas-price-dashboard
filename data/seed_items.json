@@ -33,7 +33,7 @@
   "komplekt": {
     "url": "https://vfd-spb.ru/catalog/mezhkomnatnye-dveri/urban/urban_z/",
     "selector": ".product-detail__prices-wrapper > .product-detail__prices-value:not(.product-detail__prices-value--old)"
-  }
+  },
 }
 }
     {

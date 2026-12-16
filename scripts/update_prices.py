@@ -58,13 +58,11 @@ def parse_price(raw_text: str | None) -> float | None:
     except ValueError:
         return None
 
-
 def compute_komplekt(item: dict) -> float:
     polotno = float(item.get("polotno") or 0)
     korobka = float(item.get("korobka") or 0)
     nalichnik = float(item.get("nalichnik") or 0)
-    return round(polotno + 2.5 * korobka + 5.0 * nalichnik, 2)
-
+    return round(polotno + korobka + nalichnik, 2)
 
 def make_row_key(item: dict) -> str:
     raw = f"{item.get('pair_id')}|{item.get('brand')}|{item.get('model')}".strip().lower()
@@ -188,12 +186,6 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
         updated["update_status"] = updated.get("update_status") or "seeded"
 
     return updated
-
-def compute_komplekt(item: dict) -> float:
-    polotno = float(item.get("polotno") or 0)
-    korobka = float(item.get("korobka") or 0)
-    nalichnik = float(item.get("nalichnik") or 0)
-    return round(polotno + korobka + nalichnik, 2)
 
 def write_json_atomic(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)

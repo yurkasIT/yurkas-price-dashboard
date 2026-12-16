@@ -104,26 +104,38 @@ def is_sane_price_change(old_val: float | None, new_val: float | None) -> bool:
 
 
 def load_base_items() -> list[dict]:
-    for candidate in (PRICES_FILE, SEED_FILE):
-        if candidate.exists():
-            try:
-                data = json.loads(candidate.read_text(encoding="utf-8"))
-                items = data.get("items") or []
-                if items:
-                    return items
-            except Exception as exc:
-                print(f"[WARN] Не удалось прочитать {candidate}: {exc}")
-    return []
+    seed_items: list[dict] = []
+    if SEED_FILE.exists():
+        try:
+            seed_data = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+            seed_items = seed_data.get("items") or []
+        except Exception as exc:
+            print(f"[WARN] Не удалось прочитать {SEED_FILE}: {exc}")
 
+    prices_items: list[dict] = []
+    if PRICES_FILE.exists():
+        try:
+            prices_data = json.loads(PRICES_FILE.read_text(encoding="utf-8"))
+            prices_items = prices_data.get("items") or []
+        except Exception as exc:
+            print(f"[WARN] Не удалось прочитать {PRICES_FILE}: {exc}")
 
-def write_json_atomic(path: Path, payload: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_suffix(".tmp")
-    tmp_path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    os.replace(tmp_path, path)
+    if not seed_items:
+        return prices_items
+
+    prices_by_key = {make_row_key(row): row for row in prices_items}
+    merged: list[dict] = []
+    for seed_row in seed_items:
+        row = copy.deepcopy(seed_row)
+        existing = prices_by_key.get(make_row_key(row))
+        if existing:
+            for k, v in existing.items():
+                if k != "scrape" and v is not None:
+                    row[k] = v
+            if seed_row.get("scrape"):
+                row["scrape"] = seed_row["scrape"]
+        merged.append(row)
+    return merged
 
 
 def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
@@ -152,6 +164,10 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
                 any_failed = True
                 if old_val is not None:
                     updated[field] = old_val
+                print(
+                    f"[WARN] Не удалось распарсить '{field}' для {updated.get('brand')} {updated.get('model')} "
+                    f"(scraped={scraped_val}, old={old_val}, selector={field_cfg.get('selector')})"
+                )
             time.sleep(0.8)
 
     updated["komplekt"] = compute_komplekt(updated)
@@ -168,6 +184,14 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
 
     return updated
 
+def write_json_atomic(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(".tmp")
+    tmp_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    os.replace(tmp_path, path)
 
 def run() -> None:
     base_items = load_base_items()

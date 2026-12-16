@@ -36,6 +36,7 @@ jobs:
           git add data/prices.json data/history/
           if ! git diff --staged --quiet; then
             git commit -m "chore: daily prices update ($(date -u +'%Y-%m-%d'))"
+            git pull --rebase origin main
             git push
           else
             echo "Изменений в ценах нет, коммит не требуется"

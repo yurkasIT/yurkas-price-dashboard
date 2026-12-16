@@ -147,8 +147,9 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
     scrape_cfg = updated.get("scrape") or {}
     any_scraped = False
     any_failed = False
+    komplekt_scraped = False
 
-    for field in ("polotno", "korobka", "nalichnik", "dobor_100"):
+    for field in ("polotno", "korobka", "nalichnik", "dobor_100", "komplekt"):
         field_cfg = scrape_cfg.get(field)
         old_val = parse_price(updated.get(field))
         if old_val is None and prev.get(field) is not None:
@@ -160,6 +161,8 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
             if is_sane_price_change(old_val, scraped_val):
                 updated[field] = scraped_val
                 any_scraped = True
+                if field == "komplekt":
+                    komplekt_scraped = True
             else:
                 any_failed = True
                 if old_val is not None:
@@ -170,7 +173,9 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
                 )
             time.sleep(0.8)
 
-    updated["komplekt"] = compute_komplekt(updated)
+    if not komplekt_scraped:
+        updated["komplekt"] = compute_komplekt(updated)
+
     updated["updated_at"] = now_iso
 
     if any_scraped and not any_failed:

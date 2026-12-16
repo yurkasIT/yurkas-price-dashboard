@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -28,7 +30,7 @@ jobs:
 
       - name: Run price updater
         run: python scripts/update_prices.py
-        
+
       - name: Commit and push updated prices
         run: |
           git config user.name "github-actions[bot]"
@@ -40,14 +42,10 @@ jobs:
           fi
           git commit -m "chore: daily prices update ($(date -u +'%Y-%m-%d'))"
           for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --soft origin/main
-            git add data/prices.json data/history/
-            if git diff --staged --quiet; then
-              echo "Данные уже актуальны в origin/main"
-              exit 0
-            fi
-            git commit --amend -m "chore: daily prices update ($(date -u +'%Y-%m-%d'))"
+            git pull --rebase -X theirs origin main || {
+              git rebase --abort || true
+              git merge --no-edit -X theirs origin/main
+            }
             if git push origin HEAD:main; then
               exit 0
             fi

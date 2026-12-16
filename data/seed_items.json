@@ -17,6 +17,12 @@
       "komplekt": 19483.0,
       "url": "",
       "render_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAADcCAYAAAC76WUqAAADKElEQVR4nO3XIU9VcRyA4YvjQxhNfgY/gCY3iQaqRiyadZKxSMTqHBE3g9PqZtTZTEYDhUAwacIxBGXec+65vDxPo/x//933/s65rBwc/vg5I+vK1BdgXALHCRwncJzAcQLHCRwncJzAcatjHfzwyfOxjs569vTB4Gfa4LjRNvjI40f3xx5x4W1u7Yx2tg2OEzhu9Ef0Sa/ffVz0yKVz59aNhc2ywXEL3+Dj7t29OeX4hXqx+36SuTY4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA4geMEjhM4TuA5ra1vzNbWN6a+xpkEnsPxsMsaWeC41akvcFGdtrFr6xuz/f39339/ePtqkVc6lQ2OEzhO4DiB4wSO8yv6P+293P7jl/Tey+2JbnM2Gxwn8ByOb+wybu9s5hE9t2UNe8QGxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECxwkcJ3CcwHECx61OOfzF7vspx18KNjhu9A3e3NoZe8SF8+nzl4XNGmWDv377/maMc+vG+NxWDg5//BzyQHHnd/3a1dtDnTVYYGGHN0RoP7LiBI7zDl5CQ76DB9/gIS93GQ39+Q2+wSfZ6H8bcylGD3yS4It9yi088N+U4i/Lq2qpAp/XlF+EZQl3XhcyMOfn/+A4geMEjhM47hfp7XDFl7oZ/QAAAABJRU5ErkJggg=="
+    "scrape": {
+  "polotno": {
+    "url": "https://vfd-spb.ru/catalog/mezhkomnatnye-dveri/urban/urban_z/",
+    "selector": "span.product-detail__prices-value[data-prop-bind-name=\"mainPrice\"]"
+  }
+}
     },
     {
       "pair_id": 1,

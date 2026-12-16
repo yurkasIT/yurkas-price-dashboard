@@ -58,11 +58,13 @@ def parse_price(raw_text: str | None) -> float | None:
     except ValueError:
         return None
 
+
 def compute_komplekt(item: dict) -> float:
     polotno = float(item.get("polotno") or 0)
     korobka = float(item.get("korobka") or 0)
     nalichnik = float(item.get("nalichnik") or 0)
     return round(polotno + korobka + nalichnik, 2)
+
 
 def make_row_key(item: dict) -> str:
     raw = f"{item.get('pair_id')}|{item.get('brand')}|{item.get('model')}".strip().lower()
@@ -145,7 +147,6 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
     scrape_cfg = updated.get("scrape") or {}
     any_scraped = False
     any_failed = False
-    komplekt_scraped = False
 
     for field in ("polotno", "korobka", "nalichnik", "dobor_100"):
         field_cfg = scrape_cfg.get(field)
@@ -159,8 +160,6 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
             if is_sane_price_change(old_val, scraped_val):
                 updated[field] = scraped_val
                 any_scraped = True
-                if field == "komplekt":
-                    komplekt_scraped = True
             else:
                 any_failed = True
                 if old_val is not None:
@@ -171,9 +170,7 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
                 )
             time.sleep(0.8)
 
-    if not komplekt_scraped:
-        updated["komplekt"] = compute_komplekt(updated)
-
+    updated["komplekt"] = compute_komplekt(updated)
     updated["updated_at"] = now_iso
 
     if any_scraped and not any_failed:
@@ -187,6 +184,7 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
 
     return updated
 
+
 def write_json_atomic(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(".tmp")
@@ -195,6 +193,7 @@ def write_json_atomic(path: Path, payload: dict) -> None:
         encoding="utf-8",
     )
     os.replace(tmp_path, path)
+
 
 def run() -> None:
     base_items = load_base_items()
@@ -217,7 +216,7 @@ def run() -> None:
             "last_updated": msk_str,
             "last_updated_utc": now_utc.isoformat(),
             "update_schedule": "Ежедневно в 09:00 МСК (GitHub Actions)",
-            "set_formula_label": "Полотно + 2,5 × Коробка + 5 × Наличник",
+            "set_formula_label": "Полотно + Коробка + Наличник",
             "data_status": "Автообновление по расписанию (с сохранением актуальных значений при недоступности источника)",
         },
         "competitors": COMPETITORS_ORDER,

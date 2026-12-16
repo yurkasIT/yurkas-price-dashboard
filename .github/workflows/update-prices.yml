@@ -28,7 +28,7 @@ jobs:
 
       - name: Run price updater
         run: python scripts/update_prices.py
-
+        
       - name: Commit and push updated prices
         run: |
           git config user.name "github-actions[bot]"
@@ -36,9 +36,13 @@ jobs:
           git add data/prices.json data/history/
           if ! git diff --staged --quiet; then
             git commit -m "chore: daily prices update ($(date -u +'%Y-%m-%d'))"
-            git pull --rebase --autostash origin main
-            git push origin HEAD:main
+            for i in 1 2 3; do
+              if git pull --rebase --autostash -X theirs origin main && git push origin HEAD:main; then
+                exit 0
+              fi
+              sleep 2
+            done
+            exit 1
           else
             echo "Изменений в ценах нет, коммит не требуется"
           fi
-         

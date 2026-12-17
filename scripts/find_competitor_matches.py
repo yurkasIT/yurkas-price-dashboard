@@ -143,7 +143,6 @@ def extract_card_links(comp_name: str, catalog_url: str, html: str):
 
     return links
 
-
 def score_link(title: str, url: str, keywords: list[str]) -> int:
     hay = f"{title} {url}".lower()
     score = 0
@@ -152,8 +151,9 @@ def score_link(title: str, url: str, keywords: list[str]) -> int:
             score += 2
     if any(p in url.lower() for p in ("item_", "tproduct", "/_", ".html", "dver-", "porta-")):
         score += 1
+    if any(bad in hay for bad in ("1x", "орех", "венге", "дуб-беленый")):
+        score -= 4
     return score
-
 
 def is_good_img(src: str) -> bool:
     if not src:

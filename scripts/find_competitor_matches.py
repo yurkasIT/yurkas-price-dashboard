@@ -27,15 +27,14 @@ CATALOGS = {
     "Двери Нева": "https://dverineva-nauki.ru/sitemap.xml",
     "Velldoris": "https://velldoris.net/catalog/mezhkomnatnye-dveri/",
     "Bravo": "https://dveribravo.ru/catalog/mezhkomnatnye-dveri/ekoshpon/",
-    "ProfilDoors": "https://doorexmoscow.ru/megkomnatnie-dveri/profil-doors-seriya-z/",
+    "ProfilDoors": "https://doorexmoscow.ru/megkomnatnie-dveri/",
     "Albero": "https://двериальберо.рф/base_mdv_rudv_albero_styleline____0.html",
 }
 
 BAD_IMG_PARTS = (
     "logo", "icon", "svg", "banner", "avatar",
-    "mc.yandex", "social-cover", "pixel", "counter",
+    "mc.yandex", "social-cover", "pixel", "counter", "albero.gif",
 )
-
 BAD_LINK_PARTS = {
     "ProfilDoors": ("vxodnie", "geleznie", "massiv", "casaporte"),
 }
@@ -112,12 +111,21 @@ def extract_card_links(comp_name: str, catalog_url: str, html: str):
     seen = set()
     bad_parts = BAD_LINK_PARTS.get(comp_name, ())
     req_parts = REQUIRED_LINK_PARTS.get(comp_name, ())
+    root_match = re.match(r"^(https?://[^/]+/)", catalog_url)
+    root_url = root_match.group(1) if root_match else catalog_url
 
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
         if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
-        full = urljoin(catalog_url, href)
+
+        if href.startswith("http"):
+            full = href
+        elif href.startswith("/"):
+            full = urljoin(root_url, href.lstrip("/"))
+        else:
+            full = urljoin(root_url, href)
+
         full_low = full.lower()
         if full in seen:
             continue
@@ -129,8 +137,10 @@ def extract_card_links(comp_name: str, catalog_url: str, html: str):
         title = " ".join(a.get_text(" ", strip=True).split())
         if len(title) < 3:
             continue
+
         seen.add(full)
         links.append((title, full))
+
     return links
 
 

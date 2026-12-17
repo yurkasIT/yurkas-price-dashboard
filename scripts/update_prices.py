@@ -65,6 +65,18 @@ def compute_komplekt(item: dict) -> float:
     nalichnik = float(item.get("nalichnik") or 0)
     return round(polotno + korobka + nalichnik, 2)
 
+def scrape_image_from_page(soup: BeautifulSoup | None, base_url: str, css_selector: str | None = None) -> str | None:
+    if not soup:
+        return None
+    if css_selector:
+        img = soup.select_one(css_selector)
+        if img and img.get("src"):
+            return urljoin(base_url, img["src"])
+    og = soup.select_one('meta[property="og:image"]')
+    if og and og.get("content"):
+        return urljoin(base_url, og["content"])
+    return None
+
 
 def make_row_key(item: dict) -> str:
     raw = f"{item.get('pair_id')}|{item.get('brand')}|{item.get('model')}".strip().lower()
@@ -80,19 +92,6 @@ def fetch_soup(url: str, timeout: int = 20) -> BeautifulSoup | None:
     except requests.RequestException as exc:
         print(f"[WARN] Ошибка запроса {url}: {exc}")
         return None
-
-
-def scrape_price_from_page(url: str, css_selector: str | None) -> float | None:
-    if not url or not css_selector:
-        return None
-    soup = fetch_soup(url)
-    if not soup:
-        return None
-    el = soup.select_one(css_selector)
-    if not el:
-        return None
-    return parse_price(el.get_text(" ", strip=True))
-
 
 def is_sane_price_change(old_val: float | None, new_val: float | None) -> bool:
     if new_val is None or new_val <= 0:
@@ -148,7 +147,7 @@ def update_item_prices(item: dict, prev_by_key: dict[str, dict]) -> dict:
     any_scraped = False
     any_failed = False
 
-    for field in ("polotno", "korobka", "nalichnik", "dobor_100"):
+    for field in ("polotno", "korobka", "nalichnik"):
         field_cfg = scrape_cfg.get(field)
         old_val = parse_price(updated.get(field))
         if old_val is None and prev.get(field) is not None:

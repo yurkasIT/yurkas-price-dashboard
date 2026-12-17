@@ -108,4 +108,67 @@ def extract_details(url: str):
 
     soup = BeautifulSoup(html, "html.parser")
     h1 = soup.find("h1")
-    title = h1.get_text(" ",
+    title = h1.get_text(" ", strip=True) if h1 else (soup.title.get_text(strip=True) if soup.title else None)
+    text = soup.get_text(" ", strip=True)
+    polotno = parse_price(text)
+
+    img_url = None
+    og_img = soup.find("meta", property="og:image")
+    if og_img and og_img.get("content"):
+        img_url = urljoin(url, og_img["content"])
+    else:
+        for img in soup.find_all("img", src=True):
+            src = img["src"]
+            if any(bad in src.lower() for bad in ("logo", "icon", "svg", "banner", "avatar")):
+                continue
+            img_url = urljoin(url, src)
+            break
+
+    return {
+        "title": title,
+        "url": url,
+        "polotno": polotno,
+        "image_url": img_url,
+    }
+
+def main():
+    catalog_cache = {}
+    for comp_name, cat_url in CATALOGS.items():
+        try:
+            html = fetch_html(cat_url)
+            catalog_cache[comp_name] = extract_card_links(cat_url, html)
+        except Exception as e:
+            catalog_cache[comp_name] = {"error": str(e)}
+
+    results = {}
+    for model_name, comp_keywords in TARGETS.items():
+        results[model_name] = {}
+        for comp_name, keywords in comp_keywords.items():
+            cached = catalog_cache.get(comp_name)
+            if isinstance(cached, dict) and "error" in cached:
+                results[model_name][comp_name] = {"error": cached["error"]}
+                continue
+            if not cached:
+                results[model_name][comp_name] = None
+                continue
+
+            ranked = sorted(
+                ((score_link(t, u, keywords), t, u) for t, u in cached),
+                key=lambda x: x[0],
+                reverse=True,
+            )
+            best_score, _, best_url = ranked[0]
+            if best_score <= 0:
+                results[model_name][comp_name] = None
+                continue
+
+            results[model_name][comp_name] = extract_details(best_url)
+
+    out_path = Path("data/found_matches.json")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(results, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

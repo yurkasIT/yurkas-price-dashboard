@@ -1,0 +1,86 @@
+{
+  "Dana DZ-50.1 B Alaska": {
+    "Portika": {
+      "error": "404 Client Error: Not Found for url: https://portika.ru/search/?q=Porta%2050.1"
+    },
+    "Двери Нева": null,
+    "Velldoris": {
+      "error": "HTTPSConnectionPool(host='veldoris.ru', port=443): Max retries exceeded with url: /search/?q=%D1%87%D0%B5%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BA%D1%80%D0%BE%D0%BC%D0%BA%D0%B0%20%D0%BC%D0%BE%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3 (Caused by NameResolutionError(\"HTTPSConnection(host='veldoris.ru', port=443): Failed to resolve 'veldoris.ru' ([Errno -3] Temporary failure in name resolution)\"))"
+    },
+    "Bravo": {
+      "error": "403 Client Error: Forbidden for url: https://dveribravo.ru/search/?q=%D0%91%D1%80%D0%B0%D0%B2%D0%BE%2022"
+    },
+    "ProfilDoors": {
+      "title": "PROFILDOORS",
+      "url": "https://profildoors.ru/catalog/",
+      "polotno": null,
+      "image_url": null
+    },
+    "Albero": {
+      "error": "404 Client Error: Not Found for url: https://albero-doors.ru/search?q=%D0%9B%D0%B0%D0%B9%D0%BD+2"
+    }
+  },
+  "Geometrica KM 1 Ice": {
+    "Portika": {
+      "error": "404 Client Error: Not Found for url: https://portika.ru/search/?q=Porta%2050"
+    },
+    "Двери Нева": null,
+    "Velldoris": {
+      "error": "HTTPSConnectionPool(host='veldoris.ru', port=443): Max retries exceeded with url: /search/?q=%D0%BC%D0%BE%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3%20%D1%87%D0%B5%D1%80%D0%BD%D1%8B%D0%B9 (Caused by NameResolutionError(\"HTTPSConnection(host='veldoris.ru', port=443): Failed to resolve 'veldoris.ru' ([Errno -3] Temporary failure in name resolution)\"))"
+    },
+    "Bravo": {
+      "error": "403 Client Error: Forbidden for url: https://dveribravo.ru/search/?q=%D1%87%D0%B5%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BA%D1%80%D0%BE%D0%BC%D0%BA%D0%B0"
+    },
+    "ProfilDoors": {
+      "title": "PROFILDOORS",
+      "url": "https://profildoors.ru/catalog/",
+      "polotno": null,
+      "image_url": null
+    },
+    "Albero": {
+      "error": "404 Client Error: Not Found for url: https://albero-doors.ru/search?q=%D0%9B%D0%B0%D0%B9%D0%BD+4"
+    }
+  },
+  "Urban 1 V Emalex Ice": {
+    "Portika": {
+      "error": "404 Client Error: Not Found for url: https://portika.ru/search/?q=Porta%2050"
+    },
+    "Двери Нева": null,
+    "Velldoris": {
+      "error": "HTTPSConnectionPool(host='veldoris.ru', port=443): Max retries exceeded with url: /search/?q=%D0%A2%D0%B5%D1%85%D0%BD%D0%BE (Caused by NameResolutionError(\"HTTPSConnection(host='veldoris.ru', port=443): Failed to resolve 'veldoris.ru' ([Errno -3] Temporary failure in name resolution)\"))"
+    },
+    "Bravo": {
+      "error": "403 Client Error: Forbidden for url: https://dveribravo.ru/search/?q=Porta%20Z"
+    },
+    "ProfilDoors": {
+      "title": "PROFILDOORS",
+      "url": "https://profildoors.ru/catalog/",
+      "polotno": null,
+      "image_url": null
+    },
+    "Albero": {
+      "error": "404 Client Error: Not Found for url: https://albero-doors.ru/search?q=%D0%A1%D0%B8%D1%82%D0%B8"
+    }
+  },
+  "Atum 7 Black gloss Bianco": {
+    "Portika": {
+      "error": "404 Client Error: Not Found for url: https://portika.ru/search/?q=%D1%86%D0%B0%D1%80%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%87%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D0%B3%D0%BB%D1%8F%D0%BD%D0%B5%D1%86"
+    },
+    "Двери Нева": null,
+    "Velldoris": {
+      "error": "HTTPSConnectionPool(host='veldoris.ru', port=443): Max retries exceeded with url: /search/?q=%D1%86%D0%B0%D1%80%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BB%D0%B0%D0%BA%D0%BE%D0%B1%D0%B5%D0%BB%D1%8C (Caused by NameResolutionError(\"HTTPSConnection(host='veldoris.ru', port=443): Failed to resolve 'veldoris.ru' ([Errno -3] Temporary failure in name resolution)\"))"
+    },
+    "Bravo": {
+      "error": "403 Client Error: Forbidden for url: https://dveribravo.ru/search/?q=%D1%86%D0%B0%D1%80%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE%20%D1%87%D0%B5%D1%80%D0%BD%D0%BE%D0%B5"
+    },
+    "ProfilDoors": {
+      "title": "PROFILDOORS",
+      "url": "https://profildoors.ru/catalog/",
+      "polotno": null,
+      "image_url": null
+    },
+    "Albero": {
+      "error": "404 Client Error: Not Found for url: https://albero-doors.ru/search?q=%D0%AD%D0%BA%D0%BE%D1%88%D0%BF%D0%BE%D0%BD+%D1%87%D0%B5%D1%80%D0%BD%D0%BE%D0%B5+%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE"
+    }
+  }
+}

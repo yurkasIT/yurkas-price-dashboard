@@ -1,126 +1,20 @@
 {
-  "_updated_at": "2026-12-17 22:04:00 UTC",
-  "_target_size": "800x2000",
-  "_auto_update": {
-    "enabled": true,
-    "interval": "daily",
-    "size": "800x2000"
-  },
-  "Urban Z": {
-    "Portika": {
-      "title": "Portika Porta 50 4AB Alaska (800x2000)",
-      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
-      "polotno": 8453,
-      "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png"
-    },
-    "Velldoris": {
-      "title": "Velldoris Techno Black MV1 White Opal Edge (800x2000)",
-      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_1970/",
-      "polotno": 14990,
-      "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg"
-    },
-    "Albero": {
-      "title": "Albero Line 2 White Enamel (800x2000)",
-      "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88938.html",
-      "polotno": 16769,
-      "image_url": "https://двериальберо.рф/images/credit.jpg"
-    }
-  },
-  "Urban 1 V Emalex Ice Black Edge": {
-    "Portika": {
-      "title": "Portika Porta 50 4AB Alaska (800x2000)",
-      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
-      "polotno": 8453,
-      "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png"
-    },
-    "Velldoris": {
-      "title": "Velldoris Techno Black MV1 White Opal Edge (800x2000)",
-      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_1970/",
-      "polotno": 14990,
-      "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg"
-    },
-    "Albero": {
-      "title": "Albero Line 4 White Enamel (800x2000)",
-      "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88944.html",
-      "polotno": 17859,
-      "image_url": "https://двериальберо.рф/images/credit.jpg"
-    }
-  },
-  "Basic 1 Emalex Ice ABS Black": {
-    "Portika": {
-      "title": "Portika Porta 50 4AB Porta Z GlossMatt (800x2000)",
-      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(glossmatt)/seriya-porta-z/porta-50-4-ab",
-      "polotno": 8925,
-      "image_url": "https://portika.ru/assets/images/products/600/small/porta-50-4ab-white-oak.jpg"
-    },
-    "Velldoris": {
-      "title": "Velldoris Galant FM2 White Opal ABS Black Edge (800x2000)",
-      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_11316/",
-      "polotno": 11990,
-      "image_url": "https://static.techvd.ru/img/n/vd/VD01377294/VD01377294001_q75_r800x800.jpg"
-    },
-    "Albero": {
-      "title": "Albero Status Series (800x2000)",
-      "url": "https://двериальберо.рф/base_mdv_rudv_albero_status____0.html",
-      "polotno": 17716,
-      "image_url": "https://двериальберо.рф/images/credit.jpg"
-    }
-  },
-  "E1 DG Emalex MidWhite": {
-    "Portika": {
-      "title": "Portika Porta 50 4AB Alaska (800x2000)",
-      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
-      "polotno": 8453,
-      "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png"
-    },
-    "Velldoris": {
-      "title": "Velldoris Galant FM2 White Opal ABS Black Edge (800x2000)",
-      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_11316/",
-      "polotno": 11990,
-      "image_url": "https://static.techvd.ru/img/n/vd/VD01377294/VD01377294001_q75_r800x800.jpg"
-    },
-    "Albero": {
-      "title": "Albero Line 2 White Enamel (800x2000)",
-      "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88938.html",
-      "polotno": 16769,
-      "image_url": "https://двериальберо.рф/images/credit.jpg"
-    }
-  },
-  "ER1 DG Emalex Taupe": {
-    "Portika": {
-      "title": "Portika Porta 50 4AB Natural Oak (800x2000)",
-      "url": "https://www.portika.ru/mezhkomnatnyie-dveri/polipropilen-(glossmatt)/seriya-porta-z/porta-50-4-ab?modification=955",
-      "polotno": 8453,
-      "image_url": "https://portika.ru/assets/images/products/600/small/porta-50-4ab-white-oak.jpg"
-    },
-    "Velldoris": {
-      "title": "Velldoris Galant FM2 Quartz ABS Black Edge (800x2000)",
-      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_11374/",
-      "polotno": 11990,
-      "image_url": "https://static.techvd.ru/img/n/vd/VD01377294/VD01377294001_q75_r800x800.jpg"
-    },
-    "Albero": {
-      "title": "Albero Line 4 White Enamel (800x2000)",
-      "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88944.html",
-      "polotno": 17859,
-      "image_url": "https://двериальберо.рф/images/credit.jpg"
-    }
-  },
+  "_updated_at": "2026-12-17 21:30:15 UTC",
   "Dana DZ-50.1 B Alaska": {
     "Portika": {
-      "title": "Portika Porta 50 4AB Alaska (800x2000)",
+      "title": "Porta 50 4AB",
       "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
       "polotno": 8453,
       "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png"
     },
     "Velldoris": {
-      "title": "Velldoris Techno Black MV1 White Opal Edge (800x2000)",
-      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_1970/",
+      "title": "Межкомнатная дверь\n\t\t\tТЕХНО БЛЭК MV1 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tчёрная алюминиевая кромка с 4х сторон",
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
       "polotno": 14990,
       "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg"
     },
     "Albero": {
-      "title": "Albero Line 2 White Enamel (800x2000)",
+      "title": "Альберо Line 2 эмаль белая",
       "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88938.html",
       "polotno": 16769,
       "image_url": "https://двериальберо.рф/images/credit.jpg"
@@ -128,19 +22,19 @@
   },
   "Geometrica KM 1 Ice": {
     "Portika": {
-      "title": "Portika Porta 50 4AB Alaska (800x2000)",
+      "title": "Porta 50 4AB",
       "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
       "polotno": 8453,
       "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png"
     },
     "Velldoris": {
-      "title": "Velldoris Techno Black MV1 White Opal Edge (800x2000)",
-      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_1970/",
+      "title": "Межкомнатная дверь\n\t\t\tТЕХНО БЛЭК MV1 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tчёрная алюминиевая кромка с 4х сторон",
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
       "polotno": 14990,
       "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg"
     },
     "Albero": {
-      "title": "Albero Line 4 White Enamel (800x2000)",
+      "title": "Альберо Line 4 эмаль белая",
       "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88944.html",
       "polotno": 17859,
       "image_url": "https://двериальберо.рф/images/credit.jpg"
@@ -148,19 +42,19 @@
   },
   "Atum 7 Black gloss Bianco": {
     "Portika": {
-      "title": "Portika Porta 50 4AB Porta Z GlossMatt (800x2000)",
-      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(glossmatt)/seriya-porta-z/porta-50-4-ab",
+      "title": "Серия Porta Z",
+      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(glossmatt)/seriya-porta-z/",
       "polotno": 8925,
       "image_url": "https://portika.ru/assets/images/products/600/small/porta-50-4ab-white-oak.jpg"
     },
     "Velldoris": {
-      "title": "Velldoris Galant FM2 White Opal ABS Black Edge (800x2000)",
-      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_11316/",
+      "title": "Межкомнатная дверь\n\t\t\tГАЛАНТ FM2 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tкромка ABS 2мм с 4х сторон, цвет черный",
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_11316/",
       "polotno": 11990,
       "image_url": "https://static.techvd.ru/img/n/vd/VD01377294/VD01377294001_q75_r800x800.jpg"
     },
     "Albero": {
-      "title": "Albero Status Series (800x2000)",
+      "title": "межкомнатные двери Альберо status",
       "url": "https://двериальберо.рф/base_mdv_rudv_albero_status____0.html",
       "polotno": 17716,
       "image_url": "https://двериальберо.рф/images/credit.jpg"

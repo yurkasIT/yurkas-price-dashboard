@@ -1,138 +1,111 @@
 import json
 import re
-import time
 from pathlib import Path
-from urllib.parse import quote, urljoin
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
-
-ROOT_DIR = Path(__file__).resolve().parent.parent
-OUT_FILE = ROOT_DIR / "data" / "competitors_found.json"
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
+        "Chrome/131.0.0.0 Safari/537.36"
     ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
     "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
-# Настоящие названия конкурентов и шаблоны поиска по их сайтам
-COMPETITORS = {
-    "Portika": "https://portika.ru/search/?q={q}",
-    "Двери Нева": "https://dverineva.ru/search/?q={q}",
-    "Velldoris": "https://veldoris.ru/search/?q={q}",
-    "Bravo": "https://dveribravo.ru/search/?q={q}",
-    "ProfilDoors": "https://profildoors.ru/search/?q={q}",
-    "Albero": "https://albero-doors.ru/search/?q={q}",
+CATALOGS = {
+    "Portika": "https://portika.ru/mezhkomnatnye-dveri/polipropilen-(monochrome)/seriya-porta-z/",
+    "Двери Нева": "https://dverineva-nauki.ru/dveri-mejkomnatnie-sklad/",
+    "Velldoris": "https://velldoris.net/catalog/mezhkomnatnye-dveri/",
+    "Bravo": "https://dveribravo.ru/catalog/mezhkomnatnye-dveri/ekoshpon/",
+    "ProfilDoors": "https://doorexmoscow.ru/megkomnatnie-dveri/",
+    "Albero": "https://двериальберо.рф/base_mdv_rudv_albero_styleline____0.html",
 }
 
-# Строгие поисковые запросы под каждую модель Юркас / VFD (только прямые аналоги по стилю и конструктиву)
-SEARCH_MAP = {
+TARGETS = {
     "Dana DZ-50.1 B Alaska": {
-        "Portika": "Porta 50.1",
-        "Двери Нева": "LINE 2 черный молдинг",
-        "Velldoris": "черная кромка молдинг",
-        "Bravo": "Браво 22",
-        "ProfilDoors": "11 PE",
-        "Albero": "Лайн 2",
+        "Portika": ["porta 50", "50.1", "alaska", "бел"],
+        "Двери Нева": ["line 2", "line 4", "слоновая кость", "бел", "кромк"],
+        "Velldoris": ["техно", "блэк", "белый опал", "кромк"],
+        "Bravo": ["bravo-0", "браво-0", "snow", "бел"],
+        "ProfilDoors": ["1z", "2z", "эш вайт", "бел"],
+        "Albero": ["line 2", "line 1", "эмаль белая"],
     },
     "Geometrica KM 1 Ice": {
-        "Portika": "Porta 50",
-        "Двери Нева": "LINE 1",
-        "Velldoris": "молдинг черный",
-        "Bravo": "черная кромка",
-        "ProfilDoors": "1.8P",
-        "Albero": "Лайн 4",
-    },
-    "Urban 1 V Emalex Ice": {
-        "Portika": "Porta 50",
-        "Двери Нева": "ЛАЙН 4",
-        "Velldoris": "Техно",
-        "Bravo": "Porta Z",
-        "ProfilDoors": "1Z",
-        "Albero": "Сити",
+        "Portika": ["porta 50", "porta", "alaska", "бел"],
+        "Двери Нева": ["line 4", "молдинг", "кромк", "слоновая кость"],
+        "Velldoris": ["техно", "молдинг", "белый опал", "эмалюкс"],
+        "Bravo": ["bravo", "браво", "кромк", "бел"],
+        "ProfilDoors": ["1z", "2z", "3z", "эш вайт"],
+        "Albero": ["line 4", "line 3", "эмаль белая"],
     },
     "Atum 7 Black gloss Bianco": {
-        "Portika": "царговая черный глянец",
-        "Двери Нева": "царговая черное стекло",
-        "Velldoris": "царговая лакобель",
-        "Bravo": "царговая стекло черное",
-        "ProfilDoors": "1U",
-        "Albero": "Экошпон черное стекло",
+        "Portika": ["gloss", "стекло", "черн", "глян"],
+        "Двери Нева": ["стекло", "черн", "бел", "эмаль"],
+        "Velldoris": ["стекло", "лакобель", "черн", "бел"],
+        "Bravo": ["gloss", "стекло", "черн", "глян", "бел"],
+        "ProfilDoors": ["x", "z", "черн", "стекло", "аляска"],
+        "Albero": ["status", "графит", "черн", "бел"],
     },
 }
 
 
-def parse_price(text: str | None) -> float | None:
+def fetch_html(url: str) -> str:
+    session = requests.Session()
+    resp = session.get(url, headers=HEADERS, timeout=20, allow_redirects=True)
+    resp.raise_for_status()
+    return resp.text
+
+
+def parse_price(text: str):
     if not text:
         return None
-    cleaned = re.sub(r"[^\d,.]", "", text).replace(",", ".")
-    parts = cleaned.split(".")
-    if len(parts) > 2:
-        cleaned = "".join(parts[:-1]) + "." + parts[-1]
-    try:
-        val = float(cleaned)
-        return val if val >= 2000 else None
-    except ValueError:
+    m = re.search(r"(\d[\d\s\u00a0]{2,})\s*(?:₽|руб|р\.)", text, re.I)
+    if not m:
         return None
+    val = int(re.sub(r"[^\d]", "", m.group(1)))
+    return val if 1500 <= val <= 100000 else None
 
 
-def find_first_product(search_url: str, base_site: str) -> dict | None:
-    try:
-        r = requests.get(search_url, headers=HEADERS, timeout=20)
-        r.raise_for_status()
-        r.encoding = r.apparent_encoding or "utf-8"
-        soup = BeautifulSoup(r.text, "html.parser")
-    except Exception as exc:
-        return {"error": str(exc)}
-
-    for a in soup.select("a[href]"):
-        href = a.get("href", "")
-        title = a.get_text(" ", strip=True)
-        if not title or len(title) < 4:
+def extract_card_links(catalog_url: str, html: str):
+    soup = BeautifulSoup(html, "html.parser")
+    links = []
+    seen = set()
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
-        if any(k in href.lower() for k in ("/catalog/", "/product/", "/door/", "/item/", "/dveri/")):
-            full_url = urljoin(base_site, href)
-            # Забираем цену и рендер с самой карточки товара
-            try:
-                pr = requests.get(full_url, headers=HEADERS, timeout=20)
-                pr.raise_for_status()
-                pr.encoding = pr.apparent_encoding or "utf-8"
-                psoup = BeautifulSoup(pr.text, "html.parser")
-                og_img = psoup.select_one('meta[property="og:image"]')
-                image_url = urljoin(full_url, og_img["content"]) if og_img and og_img.get("content") else None
-                price_el = psoup.select_one('[class*="price"], .product-price, [itemprop="price"]')
-                price = parse_price(price_el.get_text(" ", strip=True) if price_el else None)
-                return {
-                    "title": title,
-                    "url": full_url,
-                    "polotno": price,
-                    "image_url": image_url,
-                }
-            except Exception as exc:
-                return {"title": title, "url": full_url, "error": str(exc)}
-    return None
+        full = urljoin(catalog_url, href)
+        if full in seen:
+            continue
+        title = " ".join(a.get_text(" ", strip=True).split())
+        if len(title) < 4:
+            continue
+        seen.add(full)
+        links.append((title, full))
+    return links
 
 
-def main() -> None:
-    results = {}
-    for model_name, queries in SEARCH_MAP.items():
-        results[model_name] = {}
-        for brand, q in queries.items():
-            url_tpl = COMPETITORS[brand]
-            base_site = url_tpl.split("/search")[0]
-            search_url = url_tpl.format(q=quote(q))
-            print(f"[SEARCH] {model_name} | {brand} -> {q}")
-            results[model_name][brand] = find_first_product(search_url, base_site)
-            time.sleep(1.0)
-
-    OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUT_FILE.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[DONE] Черновик сохранён в {OUT_FILE}")
+def score_link(title: str, url: str, keywords: list[str]) -> int:
+    hay = f"{title} {url}".lower()
+    score = 0
+    for kw in keywords:
+        if kw.lower() in hay:
+            score += 2
+    if any(p in url.lower() for p in ("item_", "tproduct", "/_", ".html", "dver-")):
+        score += 1
+    return score
 
 
-if __name__ == "__main__":
-    main()
+def extract_details(url: str):
+    try:
+        html = fetch_html(url)
+    except Exception as e:
+        return {"url": url, "error": str(e)}
+
+    soup = BeautifulSoup(html, "html.parser")
+    h1 = soup.find("h1")
+    title = h1.get_text(" ",

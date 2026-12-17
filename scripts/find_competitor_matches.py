@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import json
 import re
 from pathlib import Path
@@ -5,12 +6,6 @@ from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
-
-try:
-    from curl_cffi import requests as cffi_requests
-    HAS_CFFI = True
-except ImportError:
-    HAS_CFFI = False
 
 HEADERS = {
     "User-Agent": (
@@ -24,58 +19,36 @@ HEADERS = {
 
 CATALOGS = {
     "Portika": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/",
-    "Двери Нева": "https://dverineva-nauki.ru/sitemap.xml",
     "Velldoris": "https://velldoris.net/catalog/mezhkomnatnye-dveri/",
-    "Bravo": "https://dveribravo.ru/catalog/mezhkomnatnye-dveri/ekoshpon/",
-    "ProfilDoors": "https://doorexmoscow.ru/megkomnatnie-dveri/",
     "Albero": "https://двериальберо.рф/base_mdv_rudv_albero_styleline____0.html",
 }
 
 BAD_IMG_PARTS = (
-    "logo", "icon", "svg", "banner", "avatar",
-    "mc.yandex", "social-cover", "pixel", "counter", "albero.gif",
+    "logo", "icon", "svg", "banner", "baneri", "avatar",
+    "mc.yandex", "social-cover", "pixel", "counter",
+    "albero.gif", "prazdniki", "elka", "ruchka", "colors",
 )
-BAD_LINK_PARTS = {
-    "ProfilDoors": ("vxodnie", "geleznie", "massiv", "casaporte"),
-}
-
-REQUIRED_LINK_PARTS = {
-    "ProfilDoors": ("profil-doors", "profildoors"),
-}
 
 TARGETS = {
     "Dana DZ-50.1 B Alaska": {
         "Portika": ["porta-50", "porta 50", "alaska", "бел"],
-        "Двери Нева": ["line", "слоновая", "бел", "kромк", "dver"],
         "Velldoris": ["техно", "блэк", "белый опал", "кромк"],
-        "Bravo": ["bravo-0", "браво-0", "snow", "бел"],
-        "ProfilDoors": ["1z", "2z", "эш-вайт", "эш вайт", "white"],
         "Albero": ["line 2", "line 1", "эмаль белая"],
     },
     "Geometrica KM 1 Ice": {
         "Portika": ["porta-50", "porta", "alaska", "бел"],
-        "Двери Нева": ["line-4", "line", "молдинг", "слоновая"],
         "Velldoris": ["техно", "молдинг", "белый опал", "эмалюкс"],
-        "Bravo": ["bravo", "браво", "кромк", "бел"],
-        "ProfilDoors": ["1z", "2z", "3z", "эш-вайт", "white"],
         "Albero": ["line 4", "line 3", "эмаль белая"],
     },
     "Atum 7 Black gloss Bianco": {
         "Portika": ["gloss", "стекло", "черн", "глян", "black"],
-        "Двери Нева": ["стекло", "черн", "бел", "эмаль"],
         "Velldoris": ["галант", "стекло", "лакобель", "черн", "бел"],
-        "Bravo": ["gloss", "стекло", "черн", "глян", "бел"],
-        "ProfilDoors": ["1z", "2z", "3z", "x", "черн", "аляск"],
         "Albero": ["line 4", "line 3", "status", "графит", "черн"],
     },
 }
 
 
-def fetch_html(url: str, use_cffi: bool = False) -> str:
-    if use_cffi and HAS_CFFI:
-        resp = cffi_requests.get(url, impersonate="chrome", headers=HEADERS, timeout=25)
-        resp.raise_for_status()
-        return resp.text
+def fetch_html(url: str) -> str:
     session = requests.Session()
     resp = session.get(url, headers=HEADERS, timeout=20, allow_redirects=True)
     resp.raise_for_status()
@@ -92,25 +65,10 @@ def parse_price(text: str):
     return val if 1500 <= val <= 100000 else None
 
 
-def extract_sitemap_links(xml_text: str):
-    links = []
-    for loc in re.findall(r"<loc>(.*?)</loc>", xml_text):
-        u = loc.strip()
-        if u:
-            slug = u.rstrip("/").split("/")[-1].replace("-", " ")
-            links.append((slug, u))
-    return links
-
-
-def extract_card_links(comp_name: str, catalog_url: str, html: str):
-    if catalog_url.endswith(".xml"):
-        return extract_sitemap_links(html)
-
+def extract_card_links(catalog_url: str, html: str):
     soup = BeautifulSoup(html, "html.parser")
     links = []
     seen = set()
-    bad_parts = BAD_LINK_PARTS.get(comp_name, ())
-    req_parts = REQUIRED_LINK_PARTS.get(comp_name, ())
     root_match = re.match(r"^(https?://[^/]+/)", catalog_url)
     root_url = root_match.group(1) if root_match else catalog_url
 
@@ -118,30 +76,16 @@ def extract_card_links(comp_name: str, catalog_url: str, html: str):
         href = a["href"].strip()
         if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
-
-        if href.startswith("http"):
-            full = href
-        elif href.startswith("/"):
-            full = urljoin(root_url, href.lstrip("/"))
-        else:
-            full = urljoin(root_url, href)
-
-        full_low = full.lower()
+        full = href if href.startswith("http") else urljoin(root_url, href.lstrip("/"))
         if full in seen:
             continue
-        if any(b in full_low for b in bad_parts):
-            continue
-        if req_parts and not any(r in full_low for r in req_parts):
-            continue
-
         title = " ".join(a.get_text(" ", strip=True).split())
         if len(title) < 3:
             continue
-
         seen.add(full)
         links.append((title, full))
-
     return links
+
 
 def score_link(title: str, url: str, keywords: list[str]) -> int:
     hay = f"{title} {url}".lower()
@@ -155,6 +99,7 @@ def score_link(title: str, url: str, keywords: list[str]) -> int:
         score -= 4
     return score
 
+
 def is_good_img(src: str) -> bool:
     if not src:
         return False
@@ -162,9 +107,9 @@ def is_good_img(src: str) -> bool:
     return not any(bad in low for bad in BAD_IMG_PARTS)
 
 
-def extract_details(url: str, use_cffi: bool = False):
+def extract_details(url: str):
     try:
-        html = fetch_html(url, use_cffi=use_cffi)
+        html = fetch_html(url)
     except Exception as e:
         return {"url": url, "error": str(e)}
 
@@ -175,8 +120,7 @@ def extract_details(url: str, use_cffi: bool = False):
         if h1
         else (soup.title.get_text(strip=True) if soup.title else None)
     )
-    text = soup.get_text(" ", strip=True)
-    polotno = parse_price(text)
+    polotno = parse_price(soup.get_text(" ", strip=True))
 
     img_url = None
     og_img = soup.find("meta", property="og:image")
@@ -184,11 +128,9 @@ def extract_details(url: str, use_cffi: bool = False):
         img_url = urljoin(url, og_img["content"])
     else:
         for img in soup.find_all("img", src=True):
-            src = img["src"]
-            if not is_good_img(src):
-                continue
-            img_url = urljoin(url, src)
-            break
+            if is_good_img(img["src"]):
+                img_url = urljoin(url, img["src"])
+                break
 
     return {
         "title": title,
@@ -197,42 +139,51 @@ def extract_details(url: str, use_cffi: bool = False):
         "image_url": img_url,
     }
 
+
 def main():
+    out_path = Path("data/competitors_found.json")
+    prev = {}
+    if out_path.exists():
+        try:
+            prev = json.loads(out_path.read_text(encoding="utf-8"))
+        except Exception:
+            prev = {}
+
     catalog_cache = {}
     for comp_name, cat_url in CATALOGS.items():
-        use_cffi = comp_name == "Bravo"
         try:
-            html = fetch_html(cat_url, use_cffi=use_cffi)
-            catalog_cache[comp_name] = extract_card_links(comp_name, cat_url, html)
+            catalog_cache[comp_name] = extract_card_links(cat_url, fetch_html(cat_url))
         except Exception as e:
             catalog_cache[comp_name] = {"error": str(e)}
 
-    results = {}
+    results = {"_updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")}
     for model_name, comp_keywords in TARGETS.items():
         results[model_name] = {}
+        prev_model = prev.get(model_name, {}) if isinstance(prev, dict) else {}
+
         for comp_name, keywords in comp_keywords.items():
             cached = catalog_cache.get(comp_name)
-            if isinstance(cached, dict) and "error" in cached:
-                results[model_name][comp_name] = {"error": cached["error"]}
-                continue
-            if not cached:
-                results[model_name][comp_name] = None
-                continue
+            fresh = None
 
-            ranked = sorted(
-                ((score_link(t, u, keywords), t, u) for t, u in cached),
-                key=lambda x: x[0],
-                reverse=True,
-            )
-            best_score, _, best_url = ranked[0]
-            if best_score <= 0:
-                results[model_name][comp_name] = None
-                continue
+            if isinstance(cached, list) and cached:
+                ranked = sorted(
+                    ((score_link(t, u, keywords), t, u) for t, u in cached),
+                    key=lambda x: x[0],
+                    reverse=True,
+                )
+                best_score, _, best_url = ranked[0]
+                if best_score > 0:
+                    details = extract_details(best_url)
+                    if "error" not in details:
+                        fresh = details
 
-            use_cffi = comp_name == "Bravo"
-            results[model_name][comp_name] = extract_details(best_url, use_cffi=use_cffi)
+            if fresh is not None:
+                results[model_name][comp_name] = fresh
+            elif isinstance(prev_model.get(comp_name), dict) and "error" not in prev_model[comp_name]:
+                results[model_name][comp_name] = prev_model[comp_name]
+            else:
+                results[model_name][comp_name] = fresh
 
-    out_path = Path("data/competitors_found.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(results, ensure_ascii=False, indent=2))

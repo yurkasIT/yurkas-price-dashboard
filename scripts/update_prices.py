@@ -44,6 +44,8 @@ BRAND_URLS = {
     "ALBERO": "https://albero-doors.ru",
 }
 
+_SOUP_CACHE: dict[str, BeautifulSoup | None] = {}
+
 
 def parse_price(raw_text: str | None) -> float | None:
     if not raw_text:
@@ -65,7 +67,39 @@ def compute_komplekt(item: dict) -> float:
     nalichnik = float(item.get("nalichnik") or 0)
     return round(polotno + korobka + nalichnik, 2)
 
-def scrape_image_from_page(soup: BeautifulSoup | None, base_url: str, css_selector: str | None = None) -> str | None:
+
+def fetch_soup(url: str, timeout: int = 20) -> BeautifulSoup | None:
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=timeout)
+        resp.raise_for_status()
+        resp.encoding = resp.apparent_encoding or "utf-8"
+        return BeautifulSoup(resp.text, "html.parser")
+    except requests.RequestException as exc:
+        print(f"[WARN] Ошибка запроса {url}: {exc}")
+        return None
+
+
+def get_cached_soup(url: str, timeout: int = 20) -> BeautifulSoup | None:
+    if url not in _SOUP_CACHE:
+        _SOUP_CACHE[url] = fetch_soup(url, timeout=timeout)
+    return _SOUP_CACHE[url]
+
+
+def scrape_price_from_page(url: str, css_selector: str | None = None) -> float | None:
+    if not url or not css_selector:
+        return None
+    soup = get_cached_soup(url)
+    if not soup:
+        return None
+    el = soup.select_one(css_selector)
+    if not el:
+        return None
+    return parse_price(el.get_text(" ", strip=True))
+
+
+def scrape_image_from_page(
+    soup: BeautifulSoup | None, base_url: str, css_selector: str | None = None
+) -> str | None:
     if not soup:
         return None
     if css_selector:
@@ -82,16 +116,6 @@ def make_row_key(item: dict) -> str:
     raw = f"{item.get('pair_id')}|{item.get('brand')}|{item.get('model')}".strip().lower()
     return hashlib.md5(raw.encode("utf-8")).hexdigest()[:12]
 
-
-def fetch_soup(url: str, timeout: int = 20) -> BeautifulSoup | None:
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=timeout)
-        resp.raise_for_status()
-        resp.encoding = resp.apparent_encoding or "utf-8"
-        return BeautifulSoup(resp.text, "html.parser")
-    except requests.RequestException as exc:
-        print(f"[WARN] Ошибка запроса {url}: {exc}")
-        return None
 
 def is_sane_price_change(old_val: float | None, new_val: float | None) -> bool:
     if new_val is None or new_val <= 0:

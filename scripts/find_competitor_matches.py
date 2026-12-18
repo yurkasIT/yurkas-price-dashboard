@@ -380,11 +380,9 @@ def is_bad_url(url: str) -> bool:
     )
     if any(b in path for b in bad_parts):
         return True
+    # Отсекаем только страницу серии без товара
     if re.search(r"(^|/)seriya-[^/]+/?$", path):
         return True
-    if path.count("/") <= 2 and any(x in path for x in ("catalog", "mezhkomnatnye", "katalog")):
-        if not re.search(r"[-_]\d+|\d+[a-z]|\.html", path):
-            return True
     return False
 
 def get_sitemap_urls(sitemap_url: str, depth: int = 0) -> list[str]:

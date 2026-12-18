@@ -1,38 +1,32 @@
 {
-  "_updated_at": "2026-12-18 15:46 UTC",
+  "_updated_at": "2026-12-18 21:32 UTC",
   "Urban Z": {
     "Velldoris": {
-      "title": "Techno Black V",
-      "url": "https://velldoris.net/news/techno-black-v-pokrytii-emalux-po-supertsene/",
-      "polotno": 17590.0,
-      "image_url": "https://velldoris.net/upload/iblock/c97/c97c9276c35fb5d35859fecdd0f7630b.jpg"
+      "title": "Techno GOLD MV1",
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_7376/",
+      "polotno": 15990.0,
+      "image_url": "https://static.techvd.ru/img/n/vd/VD082564/VD082564002_q75_r800x800.jpg"
     }
   },
   "Urban 1 V": {
     "Velldoris": {
-      "title": "Techno Black MV1",
-      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
-      "polotno": 14990.0,
-      "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg"
+      "title": "Techno Black 1 2P",
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_11729/",
+      "polotno": 15990.0,
+      "image_url": "https://static.techvd.ru/img/n/vd/VD01379225/VD01379225001_q75_r800x800.jpg"
     }
   },
   "Бэйсик 1": {
     "Velldoris": {
-      "title": "Galant FH1",
-      "url": "https://velldoris.net/news/galant-fh1/",
-      "polotno": 14000.0,
-      "image_url": "https://velldoris.net/upload/iblock/0e0/0e08fe6313f1bc72474aea7a71cdf6cd.jpg"
+      "title": "Galant H1",
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_9742/",
+      "polotno": 9990.0,
+      "image_url": "https://static.techvd.ru/img/n/vd/VD1301531/VD1301531002_q75_r800x800.jpg"
     }
   },
   "Emalex 1": {},
   "Emalex ER1": {},
   "Atum 7 Black gloss Bianco": {
-    "DveriNeva": {
-      "title": "Poisk Po Katalogu Neva",
-      "url": "https://dverineva.ru/search/?q=%D0%9B1+%2F+L1+%285%D0%A1%29#callback_form_footer",
-      "polotno": 50723.0,
-      "image_url": "https://dverineva.ru/upload/uf/498/498cd9493bc49bae5ee215ba6ccd3337.png"
-    },
     "Albero": {
       "title": "Albero Megapolis",
       "url": "https://xn--80acbhgcsz3aof5l.xn--p1ai/base_mdv_rudv_albero_megapolis____0.html",
@@ -42,32 +36,26 @@
   },
   "Dana DZ-50.1 B Alaska": {
     "Velldoris": {
-      "title": "Techno Black V",
-      "url": "https://www.velldoris.net/news/techno-black-v-pokrytii-emalux-po-supertsene/",
-      "polotno": 17590.0,
-      "image_url": "https://www.velldoris.net/upload/iblock/c97/c97c9276c35fb5d35859fecdd0f7630b.jpg"
-    }
-  },
-  "Geometrica KM 1 Ice": {
-    "Velldoris": {
       "title": "Vhodnye Metallicheskie",
       "url": "https://www.velldoris.net/catalog/vkhodnye-dveri/model/lab-5-smart-z6max/",
       "polotno": 65100.0,
       "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg"
     }
   },
+  "Geometrica KM 1 Ice": {
+    "Velldoris": {
+      "title": "Vhodnye Metallicheskie",
+      "url": "https://www.velldoris.net/catalog/vkhodnye-dveri/model/piano-smart-2-0/",
+      "polotno": 77100.0,
+      "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg"
+    }
+  },
   "Witon 1": {
     "Velldoris": {
-      "title": "S Pokrytiem Emal",
-      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/pokrytie/pokrytie-emal/",
-      "polotno": 8900.0,
-      "image_url": "https://www.velldoris.net/upload/medialibrary/296/2968e4f2da740f932fb6610180539cb4.png"
-    },
-    "Albero": {
-      "title": "Albero Classic 1 Emal",
-      "url": "https://xn--80acbhgcsz3aof5l.xn--p1ai/item_mdv_rudv_albero_classic_emal_emalbel__0_82382.html",
-      "polotno": 19765.0,
-      "image_url": "https://mc.yandex.ru/watch/90975389"
+      "title": "Plintus Emal",
+      "url": "https://www.velldoris.net/catalog/plintus/pokrytie/pokrytie-emal/",
+      "polotno": 1750.0,
+      "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg"
     }
   },
   "Эксимер": {}

@@ -1,63 +1,86 @@
 {
-  "_updated_at": "2026-12-18 06:00:08 UTC",
-  "Dana DZ-50.1 B Alaska": {
-    "Portika": {
-      "title": "Porta 50 4AB",
+  "_updated_at": "2026-12-18 07:18:59 UTC",
+  "items": [
+    {
+      "pair_id": 7,
+      "reference_model": "Dana DZ-50.1 B Alaska",
+      "brand": "Портика",
+      "model": "Porta 50 4AB",
       "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
       "polotno": 8453,
       "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png"
     },
-    "Velldoris": {
-      "title": "Межкомнатная дверь\n\t\t\tТЕХНО БЛЭК MV1 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tчёрная алюминиевая кромка с 4х сторон",
+    {
+      "pair_id": 7,
+      "reference_model": "Dana DZ-50.1 B Alaska",
+      "brand": "Велдорис",
+      "model": "Межкомнатная дверь\n\t\t\tТЕХНО БЛЭК MV1 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tчёрная алюминиевая кромка с 4х сторон",
       "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
       "polotno": 14990,
       "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg"
     },
-    "Albero": {
-      "title": "Альберо Line 2 эмаль белая",
+    {
+      "pair_id": 7,
+      "reference_model": "Dana DZ-50.1 B Alaska",
+      "brand": "ALBERO",
+      "model": "Альберо Line 2 эмаль белая",
       "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88938.html",
       "polotno": 16769,
       "image_url": "https://двериальберо.рф/images/credit.jpg"
-    }
-  },
-  "Geometrica KM 1 Ice": {
-    "Portika": {
-      "title": "Porta 50 4AB",
+    },
+    {
+      "pair_id": 8,
+      "reference_model": "Geometrica KM 1 Ice",
+      "brand": "Портика",
+      "model": "Porta 50 4AB",
       "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
       "polotno": 8453,
       "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png"
     },
-    "Velldoris": {
-      "title": "Межкомнатная дверь\n\t\t\tТЕХНО БЛЭК MV1 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tчёрная алюминиевая кромка с 4х сторон",
+    {
+      "pair_id": 8,
+      "reference_model": "Geometrica KM 1 Ice",
+      "brand": "Велдорис",
+      "model": "Межкомнатная дверь\n\t\t\tТЕХНО БЛЭК MV1 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tчёрная алюминиевая кромка с 4х сторон",
       "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
       "polotno": 14990,
       "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg"
     },
-    "Albero": {
-      "title": "Альберо Line 4 эмаль белая",
+    {
+      "pair_id": 8,
+      "reference_model": "Geometrica KM 1 Ice",
+      "brand": "ALBERO",
+      "model": "Альберо Line 4 эмаль белая",
       "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88944.html",
       "polotno": 17859,
       "image_url": "https://двериальберо.рф/images/credit.jpg"
-    }
-  },
-  "Atum 7 Black gloss Bianco": {
-    "Portika": {
-      "title": "Серия Porta Z",
+    },
+    {
+      "pair_id": 1,
+      "reference_model": "Atum 7 Black gloss Bianco",
+      "brand": "Портика",
+      "model": "Серия Porta Z",
       "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(glossmatt)/seriya-porta-z/",
       "polotno": 8925,
       "image_url": "https://portika.ru/assets/images/products/600/small/porta-50-4ab-white-oak.jpg"
     },
-    "Velldoris": {
-      "title": "Межкомнатная дверь\n\t\t\tГАЛАНТ FM2 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tкромка ABS 2мм с 4х сторон, цвет черный",
+    {
+      "pair_id": 1,
+      "reference_model": "Atum 7 Black gloss Bianco",
+      "brand": "Велдорис",
+      "model": "Межкомнатная дверь\n\t\t\tГАЛАНТ FM2 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tкромка ABS 2мм с 4х сторон, цвет черный",
       "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_11316/",
       "polotno": 11990,
       "image_url": "https://static.techvd.ru/img/n/vd/VD01377294/VD01377294001_q75_r800x800.jpg"
     },
-    "Albero": {
-      "title": "межкомнатные двери Альберо status",
+    {
+      "pair_id": 1,
+      "reference_model": "Atum 7 Black gloss Bianco",
+      "brand": "ALBERO",
+      "model": "межкомнатные двери Альберо status",
       "url": "https://двериальберо.рф/base_mdv_rudv_albero_status____0.html",
       "polotno": 17716,
       "image_url": "https://двериальберо.рф/images/credit.jpg"
     }
-  }
+  ]
 }

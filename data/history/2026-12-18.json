@@ -5,8 +5,8 @@
     "region": "Российская Федерация",
     "size": "800x2000",
     "currency": "RUB",
-    "last_updated": "18.12.2026 09:00 МСК",
-    "last_updated_utc": "2026-12-18T06:00:22.811815+00:00",
+    "last_updated": "18.12.2026 10:19 МСК",
+    "last_updated_utc": "2026-12-18T07:19:10.636156+00:00",
     "update_schedule": "Ежедневно в 09:00 МСК (GitHub Actions)",
     "set_formula_label": "Полотно + Коробка + Наличник",
     "data_status": "Автообновление по расписанию (с сохранением актуальных значений при недоступности источника)"
@@ -63,7 +63,7 @@
           "selector": ".product-detail__prices-wrapper > .product-detail__prices-value:not(.product-detail__prices-value--old)"
         }
       },
-      "updated_at": "2026-12-18T06:00:19.687786+00:00",
+      "updated_at": "2026-12-18T07:18:59.434107+00:00",
       "update_status": "parsed"
     },
     {
@@ -74,16 +74,16 @@
       "segment": "Middle",
       "brand": "Портика",
       "is_ref": false,
-      "model": "Порта 50 4 АВ",
-      "polotno": 12640.0,
+      "model": "Серия Porta Z",
+      "polotno": 8925.0,
       "korobka": 1200.0,
       "nalichnik": 720.0,
       "dobor_100": 1154,
-      "komplekt": 14560.0,
+      "komplekt": 10845.0,
       "source": "Excel",
-      "url": "https://portika.ru",
-      "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811114+00:00",
+      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(glossmatt)/seriya-porta-z/",
+      "image_url": "https://portika.ru/assets/images/products/600/small/porta-50-4ab-white-oak.jpg",
+      "updated_at": "2026-12-18T07:19:01.686454+00:00",
       "update_status": "seeded"
     },
     {
@@ -103,7 +103,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811159+00:00",
+      "updated_at": "2026-12-18T07:19:01.686555+00:00",
       "update_status": "seeded"
     },
     {
@@ -114,17 +114,17 @@
       "segment": "Middle",
       "brand": "Велдорис",
       "is_ref": false,
-      "model": "Техно",
-      "polotno": 9990.0,
+      "model": "Межкомнатная дверь\n\t\t\tГАЛАНТ FM2 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tкромка ABS 2мм с 4х сторон, цвет черный",
+      "polotno": 11990.0,
       "korobka": 990.0,
       "nalichnik": 550.0,
       "dobor_100": 660,
-      "komplekt": 11530.0,
+      "komplekt": 13530.0,
       "source": "Excel",
-      "url": "https://veldoris.ru",
-      "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811175+00:00",
-      "update_status": "seeded"
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_11316/",
+      "image_url": "https://static.techvd.ru/img/n/vd/VD01377294/VD01377294001_q75_r800x800.jpg",
+      "updated_at": "2026-12-18T07:19:01.686594+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 1,
@@ -143,7 +143,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811186+00:00",
+      "updated_at": "2026-12-18T07:19:03.644409+00:00",
       "update_status": "seeded"
     },
     {
@@ -163,7 +163,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811198+00:00",
+      "updated_at": "2026-12-18T07:19:03.644489+00:00",
       "update_status": "seeded"
     },
     {
@@ -174,17 +174,17 @@
       "segment": "Middle",
       "brand": "ALBERO",
       "is_ref": false,
-      "model": "Сити / Ария АЛ",
-      "polotno": 14200.0,
+      "model": "межкомнатные двери Альберо status",
+      "polotno": 17716.0,
       "korobka": 1250.0,
       "nalichnik": 740.0,
       "dobor_100": 980,
-      "komplekt": 16190.0,
+      "komplekt": 19706.0,
       "source": "Demo",
-      "url": "https://albero-doors.ru",
+      "url": "https://двериальберо.рф/base_mdv_rudv_albero_status____0.html",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811209+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-18T07:19:03.644520+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 2,
@@ -203,7 +203,7 @@
       "source": "Excel",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811220+00:00",
+      "updated_at": "2026-12-18T07:19:05.395429+00:00",
       "update_status": "seeded"
     },
     {
@@ -223,7 +223,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811230+00:00",
+      "updated_at": "2026-12-18T07:19:05.395468+00:00",
       "update_status": "seeded"
     },
     {
@@ -243,7 +243,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811241+00:00",
+      "updated_at": "2026-12-18T07:19:05.395533+00:00",
       "update_status": "seeded"
     },
     {
@@ -263,7 +263,7 @@
       "source": "Excel",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811251+00:00",
+      "updated_at": "2026-12-18T07:19:05.395556+00:00",
       "update_status": "seeded"
     },
     {
@@ -283,7 +283,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811261+00:00",
+      "updated_at": "2026-12-18T07:19:05.395580+00:00",
       "update_status": "seeded"
     },
     {
@@ -303,7 +303,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811271+00:00",
+      "updated_at": "2026-12-18T07:19:05.395598+00:00",
       "update_status": "seeded"
     },
     {
@@ -323,7 +323,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811280+00:00",
+      "updated_at": "2026-12-18T07:19:05.395616+00:00",
       "update_status": "seeded"
     },
     {
@@ -343,7 +343,7 @@
       "source": "Excel",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811290+00:00",
+      "updated_at": "2026-12-18T07:19:05.395637+00:00",
       "update_status": "seeded"
     },
     {
@@ -363,7 +363,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811300+00:00",
+      "updated_at": "2026-12-18T07:19:05.395650+00:00",
       "update_status": "seeded"
     },
     {
@@ -383,7 +383,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811310+00:00",
+      "updated_at": "2026-12-18T07:19:05.395667+00:00",
       "update_status": "seeded"
     },
     {
@@ -403,7 +403,7 @@
       "source": "Excel",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811319+00:00",
+      "updated_at": "2026-12-18T07:19:05.395683+00:00",
       "update_status": "seeded"
     },
     {
@@ -423,7 +423,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811328+00:00",
+      "updated_at": "2026-12-18T07:19:05.395699+00:00",
       "update_status": "seeded"
     },
     {
@@ -443,7 +443,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811336+00:00",
+      "updated_at": "2026-12-18T07:19:05.395715+00:00",
       "update_status": "seeded"
     },
     {
@@ -463,7 +463,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811346+00:00",
+      "updated_at": "2026-12-18T07:19:05.395731+00:00",
       "update_status": "seeded"
     },
     {
@@ -483,7 +483,7 @@
       "source": "Excel",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811354+00:00",
+      "updated_at": "2026-12-18T07:19:05.395746+00:00",
       "update_status": "seeded"
     },
     {
@@ -503,7 +503,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811363+00:00",
+      "updated_at": "2026-12-18T07:19:05.395758+00:00",
       "update_status": "seeded"
     },
     {
@@ -523,7 +523,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811373+00:00",
+      "updated_at": "2026-12-18T07:19:05.395774+00:00",
       "update_status": "seeded"
     },
     {
@@ -543,7 +543,7 @@
       "source": "Excel",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811382+00:00",
+      "updated_at": "2026-12-18T07:19:05.395789+00:00",
       "update_status": "seeded"
     },
     {
@@ -563,7 +563,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811391+00:00",
+      "updated_at": "2026-12-18T07:19:05.395807+00:00",
       "update_status": "seeded"
     },
     {
@@ -583,7 +583,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811402+00:00",
+      "updated_at": "2026-12-18T07:19:05.395823+00:00",
       "update_status": "seeded"
     },
     {
@@ -603,7 +603,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811411+00:00",
+      "updated_at": "2026-12-18T07:19:05.395840+00:00",
       "update_status": "seeded"
     },
     {
@@ -623,7 +623,7 @@
       "source": "Excel",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811421+00:00",
+      "updated_at": "2026-12-18T07:19:05.395874+00:00",
       "update_status": "seeded"
     },
     {
@@ -643,7 +643,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811429+00:00",
+      "updated_at": "2026-12-18T07:19:05.395885+00:00",
       "update_status": "seeded"
     },
     {
@@ -663,7 +663,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811439+00:00",
+      "updated_at": "2026-12-18T07:19:05.395902+00:00",
       "update_status": "seeded"
     },
     {
@@ -683,7 +683,7 @@
       "source": "Excel",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811449+00:00",
+      "updated_at": "2026-12-18T07:19:05.395917+00:00",
       "update_status": "seeded"
     },
     {
@@ -703,7 +703,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811458+00:00",
+      "updated_at": "2026-12-18T07:19:05.395932+00:00",
       "update_status": "seeded"
     },
     {
@@ -723,7 +723,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811468+00:00",
+      "updated_at": "2026-12-18T07:19:05.395946+00:00",
       "update_status": "seeded"
     },
     {
@@ -743,7 +743,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811477+00:00",
+      "updated_at": "2026-12-18T07:19:05.395961+00:00",
       "update_status": "seeded"
     },
     {
@@ -763,7 +763,7 @@
       "source": "Excel",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811503+00:00",
+      "updated_at": "2026-12-18T07:19:05.395990+00:00",
       "update_status": "seeded"
     },
     {
@@ -783,7 +783,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811512+00:00",
+      "updated_at": "2026-12-18T07:19:05.396001+00:00",
       "update_status": "seeded"
     },
     {
@@ -803,7 +803,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811522+00:00",
+      "updated_at": "2026-12-18T07:19:05.396016+00:00",
       "update_status": "seeded"
     },
     {
@@ -823,7 +823,7 @@
       "source": "Excel",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811531+00:00",
+      "updated_at": "2026-12-18T07:19:05.396030+00:00",
       "update_status": "seeded"
     },
     {
@@ -843,7 +843,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811541+00:00",
+      "updated_at": "2026-12-18T07:19:05.396045+00:00",
       "update_status": "seeded"
     },
     {
@@ -863,7 +863,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811550+00:00",
+      "updated_at": "2026-12-18T07:19:05.396061+00:00",
       "update_status": "seeded"
     },
     {
@@ -883,7 +883,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811559+00:00",
+      "updated_at": "2026-12-18T07:19:05.396076+00:00",
       "update_status": "seeded"
     },
     {
@@ -903,7 +903,7 @@
       "source": "Demo",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811568+00:00",
+      "updated_at": "2026-12-18T07:19:05.396092+00:00",
       "update_status": "seeded"
     },
     {
@@ -914,16 +914,16 @@
       "segment": "Middle",
       "brand": "Портика",
       "is_ref": false,
-      "model": "Порта 22",
-      "polotno": 13100.0,
+      "model": "Porta 50 4AB",
+      "polotno": 8453.0,
       "korobka": 1200.0,
       "nalichnik": 720.0,
       "dobor_100": 1154,
-      "komplekt": 15020.0,
+      "komplekt": 10373.0,
       "source": "Demo",
-      "url": "https://portika.ru",
-      "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811576+00:00",
+      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
+      "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png",
+      "updated_at": "2026-12-18T07:19:05.396104+00:00",
       "update_status": "seeded"
     },
     {
@@ -943,7 +943,7 @@
       "source": "Demo",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811585+00:00",
+      "updated_at": "2026-12-18T07:19:05.396135+00:00",
       "update_status": "seeded"
     },
     {
@@ -954,17 +954,17 @@
       "segment": "Middle",
       "brand": "Велдорис",
       "is_ref": false,
-      "model": "Смарт / Техно",
-      "polotno": 12300.0,
+      "model": "Межкомнатная дверь\n\t\t\tТЕХНО БЛЭК MV1 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tчёрная алюминиевая кромка с 4х сторон",
+      "polotno": 14990.0,
       "korobka": 990.0,
       "nalichnik": 550.0,
       "dobor_100": 660,
-      "komplekt": 13840.0,
+      "komplekt": 16530.0,
       "source": "Demo",
-      "url": "https://veldoris.ru",
-      "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811594+00:00",
-      "update_status": "seeded"
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
+      "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg",
+      "updated_at": "2026-12-18T07:19:05.396162+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 7,
@@ -983,7 +983,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811604+00:00",
+      "updated_at": "2026-12-18T07:19:07.509112+00:00",
       "update_status": "seeded"
     },
     {
@@ -1003,7 +1003,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811613+00:00",
+      "updated_at": "2026-12-18T07:19:07.509179+00:00",
       "update_status": "seeded"
     },
     {
@@ -1014,17 +1014,17 @@
       "segment": "Middle",
       "brand": "ALBERO",
       "is_ref": false,
-      "model": "Стайл",
-      "polotno": 14600.0,
+      "model": "Альберо Line 2 эмаль белая",
+      "polotno": 16769.0,
       "korobka": 1250.0,
       "nalichnik": 740.0,
       "dobor_100": 980,
-      "komplekt": 16590.0,
+      "komplekt": 18759.0,
       "source": "Demo",
-      "url": "https://albero-doors.ru",
+      "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88938.html",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811625+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-18T07:19:07.509204+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 8,
@@ -1043,7 +1043,7 @@
       "source": "Demo",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811634+00:00",
+      "updated_at": "2026-12-18T07:19:09.271624+00:00",
       "update_status": "seeded"
     },
     {
@@ -1054,16 +1054,16 @@
       "segment": "Middle",
       "brand": "Портика",
       "is_ref": false,
-      "model": "Порта 22",
-      "polotno": 13100.0,
+      "model": "Porta 50 4AB",
+      "polotno": 8453.0,
       "korobka": 1200.0,
       "nalichnik": 720.0,
       "dobor_100": 1154,
-      "komplekt": 15020.0,
+      "komplekt": 10373.0,
       "source": "Demo",
-      "url": "https://portika.ru",
-      "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811643+00:00",
+      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
+      "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png",
+      "updated_at": "2026-12-18T07:19:09.271662+00:00",
       "update_status": "seeded"
     },
     {
@@ -1083,7 +1083,7 @@
       "source": "Demo",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811652+00:00",
+      "updated_at": "2026-12-18T07:19:09.271718+00:00",
       "update_status": "seeded"
     },
     {
@@ -1094,17 +1094,17 @@
       "segment": "Middle",
       "brand": "Велдорис",
       "is_ref": false,
-      "model": "Смарт / Техно",
-      "polotno": 12300.0,
+      "model": "Межкомнатная дверь\n\t\t\tТЕХНО БЛЭК MV1 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tчёрная алюминиевая кромка с 4х сторон",
+      "polotno": 14990.0,
       "korobka": 990.0,
       "nalichnik": 550.0,
       "dobor_100": 660,
-      "komplekt": 13840.0,
+      "komplekt": 16530.0,
       "source": "Demo",
-      "url": "https://veldoris.ru",
-      "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811661+00:00",
-      "update_status": "seeded"
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
+      "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg",
+      "updated_at": "2026-12-18T07:19:09.271747+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 8,
@@ -1123,7 +1123,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811669+00:00",
+      "updated_at": "2026-12-18T07:19:09.675209+00:00",
       "update_status": "seeded"
     },
     {
@@ -1143,7 +1143,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811678+00:00",
+      "updated_at": "2026-12-18T07:19:09.675289+00:00",
       "update_status": "seeded"
     },
     {
@@ -1154,17 +1154,17 @@
       "segment": "Middle",
       "brand": "ALBERO",
       "is_ref": false,
-      "model": "Стайл",
-      "polotno": 14600.0,
+      "model": "Альберо Line 4 эмаль белая",
+      "polotno": 16769.0,
       "korobka": 1250.0,
       "nalichnik": 740.0,
       "dobor_100": 980,
-      "komplekt": 16590.0,
+      "komplekt": 18759.0,
       "source": "Demo",
-      "url": "https://albero-doors.ru",
+      "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88944.html",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811687+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-18T07:19:09.675316+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 9,
@@ -1183,7 +1183,7 @@
       "source": "Demo",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811697+00:00",
+      "updated_at": "2026-12-18T07:19:10.635842+00:00",
       "update_status": "seeded"
     },
     {
@@ -1203,7 +1203,7 @@
       "source": "Demo",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811706+00:00",
+      "updated_at": "2026-12-18T07:19:10.635895+00:00",
       "update_status": "seeded"
     },
     {
@@ -1223,7 +1223,7 @@
       "source": "Demo",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811714+00:00",
+      "updated_at": "2026-12-18T07:19:10.635947+00:00",
       "update_status": "seeded"
     },
     {
@@ -1243,7 +1243,7 @@
       "source": "Demo",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811723+00:00",
+      "updated_at": "2026-12-18T07:19:10.635972+00:00",
       "update_status": "seeded"
     },
     {
@@ -1263,7 +1263,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811732+00:00",
+      "updated_at": "2026-12-18T07:19:10.635990+00:00",
       "update_status": "seeded"
     },
     {
@@ -1283,7 +1283,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811741+00:00",
+      "updated_at": "2026-12-18T07:19:10.636008+00:00",
       "update_status": "seeded"
     },
     {
@@ -1303,7 +1303,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811750+00:00",
+      "updated_at": "2026-12-18T07:19:10.636025+00:00",
       "update_status": "seeded"
     },
     {
@@ -1323,7 +1323,7 @@
       "source": "Demo",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811759+00:00",
+      "updated_at": "2026-12-18T07:19:10.636056+00:00",
       "update_status": "seeded"
     },
     {
@@ -1343,7 +1343,7 @@
       "source": "Demo",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811767+00:00",
+      "updated_at": "2026-12-18T07:19:10.636070+00:00",
       "update_status": "seeded"
     },
     {
@@ -1363,7 +1363,7 @@
       "source": "Demo",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811776+00:00",
+      "updated_at": "2026-12-18T07:19:10.636086+00:00",
       "update_status": "seeded"
     },
     {
@@ -1383,7 +1383,7 @@
       "source": "Demo",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811785+00:00",
+      "updated_at": "2026-12-18T07:19:10.636102+00:00",
       "update_status": "seeded"
     },
     {
@@ -1403,7 +1403,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811794+00:00",
+      "updated_at": "2026-12-18T07:19:10.636117+00:00",
       "update_status": "seeded"
     },
     {
@@ -1423,7 +1423,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811802+00:00",
+      "updated_at": "2026-12-18T07:19:10.636133+00:00",
       "update_status": "seeded"
     },
     {
@@ -1443,7 +1443,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T06:00:22.811811+00:00",
+      "updated_at": "2026-12-18T07:19:10.636148+00:00",
       "update_status": "seeded"
     }
   ]

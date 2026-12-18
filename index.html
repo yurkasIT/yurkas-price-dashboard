@@ -746,11 +746,15 @@
       return (num >= 0 ? "+" : "") + (num * 100).toFixed(1) + "%";
     }
 
-    function computeKomplekt(item) {
+      function computeKomplekt(item) {
       const polotno = Number(item.polotno) || 0;
       const korobka = Number(item.korobka) || 0;
       const nalichnik = Number(item.nalichnik) || 0;
-      return polotno + 2.5 * korobka + 5 * nalichnik;
+
+      const k = item.korobka_is_total ? korobka : 2.5 * korobka;
+      const n = item.nalichnik_is_total ? nalichnik : 5 * nalichnik;
+
+      return polotno + k + n;
     }
 
     function getMetricValue(item) {

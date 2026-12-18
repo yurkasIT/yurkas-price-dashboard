@@ -160,7 +160,12 @@ def compute_komplekt(item: dict) -> float:
     polotno = float(item.get("polotno") or 0)
     korobka = float(item.get("korobka") or 0)
     nalichnik = float(item.get("nalichnik") or 0)
-    return round(polotno + korobka + nalichnik, 2)
+    nabor = float(item.get("nabor") or 0)
+
+    k = korobka if item.get("korobka_is_total") else 2.5 * korobka
+    n = nalichnik if item.get("nalichnik_is_total") else 5 * nalichnik
+
+    return round(polotno + k + n + nabor, 2)
 
 
 def is_excluded_image(url: str | None) -> bool:

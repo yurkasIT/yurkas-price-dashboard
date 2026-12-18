@@ -5,8 +5,8 @@
     "region": "Российская Федерация",
     "size": "800x2000",
     "currency": "RUB",
-    "last_updated": "18.12.2026 15:29 МСК",
-    "last_updated_utc": "2026-12-18T12:29:38.356091+00:00",
+    "last_updated": "18.12.2026 17:37 МСК",
+    "last_updated_utc": "2026-12-18T14:37:38.457352+00:00",
     "update_schedule": "Ежедневно в 09:00 МСК (GitHub Actions)",
     "set_formula_label": "Полотно + Коробка + Наличник",
     "data_status": "Автообновление по расписанию"
@@ -65,7 +65,7 @@
           "selector": ".product-detail__prices-wrapper > .product-detail__prices-value:not(.product-detail__prices-value--old)"
         }
       },
-      "updated_at": "2026-12-18T12:29:21.707057+00:00",
+      "updated_at": "2026-12-18T14:37:26.508191+00:00",
       "update_status": "parsed"
     },
     {
@@ -85,7 +85,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "https://portika.ru/assets/images/products/600/small/porta-50-4ab-white-oak.jpg",
-      "updated_at": "2026-12-18T12:29:24.334658+00:00",
+      "updated_at": "2026-12-18T14:37:28.606815+00:00",
       "update_status": "seeded"
     },
     {
@@ -105,7 +105,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:24.334794+00:00",
+      "updated_at": "2026-12-18T14:37:28.606936+00:00",
       "update_status": "seeded"
     },
     {
@@ -125,7 +125,7 @@
       "source": "Excel",
       "url": "https://velldoris.net/news/techno-black-v-pokrytii-emalux-po-supertsene/",
       "image_url": "https://velldoris.net/upload/iblock/c97/c97c9276c35fb5d35859fecdd0f7630b.jpg",
-      "updated_at": "2026-12-18T12:29:24.334883+00:00",
+      "updated_at": "2026-12-18T14:37:28.607008+00:00",
       "update_status": "parsed"
     },
     {
@@ -145,7 +145,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:26.227421+00:00",
+      "updated_at": "2026-12-18T14:37:30.199449+00:00",
       "update_status": "seeded"
     },
     {
@@ -165,7 +165,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:26.227543+00:00",
+      "updated_at": "2026-12-18T14:37:30.199551+00:00",
       "update_status": "seeded"
     },
     {
@@ -185,7 +185,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:26.227613+00:00",
+      "updated_at": "2026-12-18T14:37:30.199621+00:00",
       "update_status": "seeded"
     },
     {
@@ -205,7 +205,7 @@
       "source": "Excel",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:26.227686+00:00",
+      "updated_at": "2026-12-18T14:37:30.199725+00:00",
       "update_status": "seeded"
     },
     {
@@ -225,7 +225,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:26.227747+00:00",
+      "updated_at": "2026-12-18T14:37:30.199776+00:00",
       "update_status": "seeded"
     },
     {
@@ -245,7 +245,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:26.227813+00:00",
+      "updated_at": "2026-12-18T14:37:30.199841+00:00",
       "update_status": "seeded"
     },
     {
@@ -265,7 +265,7 @@
       "source": "Excel",
       "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
       "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg",
-      "updated_at": "2026-12-18T12:29:26.227878+00:00",
+      "updated_at": "2026-12-18T14:37:30.199906+00:00",
       "update_status": "parsed"
     },
     {
@@ -285,7 +285,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:28.409639+00:00",
+      "updated_at": "2026-12-18T14:37:31.918147+00:00",
       "update_status": "seeded"
     },
     {
@@ -305,7 +305,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:28.409739+00:00",
+      "updated_at": "2026-12-18T14:37:31.918238+00:00",
       "update_status": "seeded"
     },
     {
@@ -325,7 +325,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:28.409802+00:00",
+      "updated_at": "2026-12-18T14:37:31.918286+00:00",
       "update_status": "seeded"
     },
     {
@@ -345,7 +345,7 @@
       "source": "Excel",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:28.409862+00:00",
+      "updated_at": "2026-12-18T14:37:31.918332+00:00",
       "update_status": "seeded"
     },
     {
@@ -365,7 +365,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:28.409907+00:00",
+      "updated_at": "2026-12-18T14:37:31.918369+00:00",
       "update_status": "seeded"
     },
     {
@@ -385,7 +385,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:28.409967+00:00",
+      "updated_at": "2026-12-18T14:37:31.918419+00:00",
       "update_status": "seeded"
     },
     {
@@ -405,7 +405,7 @@
       "source": "Excel",
       "url": "https://velldoris.net/news/galant-fh1/",
       "image_url": "https://velldoris.net/upload/iblock/0e0/0e08fe6313f1bc72474aea7a71cdf6cd.jpg",
-      "updated_at": "2026-12-18T12:29:28.410029+00:00",
+      "updated_at": "2026-12-18T14:37:31.918469+00:00",
       "update_status": "parsed"
     },
     {
@@ -425,7 +425,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.257732+00:00",
+      "updated_at": "2026-12-18T14:37:33.054224+00:00",
       "update_status": "seeded"
     },
     {
@@ -445,7 +445,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.257834+00:00",
+      "updated_at": "2026-12-18T14:37:33.054308+00:00",
       "update_status": "seeded"
     },
     {
@@ -465,7 +465,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.257892+00:00",
+      "updated_at": "2026-12-18T14:37:33.054355+00:00",
       "update_status": "seeded"
     },
     {
@@ -485,7 +485,7 @@
       "source": "Excel",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.257951+00:00",
+      "updated_at": "2026-12-18T14:37:33.054402+00:00",
       "update_status": "seeded"
     },
     {
@@ -505,7 +505,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.257996+00:00",
+      "updated_at": "2026-12-18T14:37:33.054436+00:00",
       "update_status": "seeded"
     },
     {
@@ -525,7 +525,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258054+00:00",
+      "updated_at": "2026-12-18T14:37:33.054480+00:00",
       "update_status": "seeded"
     },
     {
@@ -545,7 +545,7 @@
       "source": "Excel",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258115+00:00",
+      "updated_at": "2026-12-18T14:37:33.054527+00:00",
       "update_status": "seeded"
     },
     {
@@ -565,7 +565,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258186+00:00",
+      "updated_at": "2026-12-18T14:37:33.054584+00:00",
       "update_status": "seeded"
     },
     {
@@ -585,7 +585,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258237+00:00",
+      "updated_at": "2026-12-18T14:37:33.054624+00:00",
       "update_status": "seeded"
     },
     {
@@ -605,7 +605,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258288+00:00",
+      "updated_at": "2026-12-18T14:37:33.054692+00:00",
       "update_status": "seeded"
     },
     {
@@ -625,7 +625,7 @@
       "source": "Excel",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258337+00:00",
+      "updated_at": "2026-12-18T14:37:33.054734+00:00",
       "update_status": "seeded"
     },
     {
@@ -645,7 +645,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258419+00:00",
+      "updated_at": "2026-12-18T14:37:33.054768+00:00",
       "update_status": "seeded"
     },
     {
@@ -665,7 +665,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258481+00:00",
+      "updated_at": "2026-12-18T14:37:33.054808+00:00",
       "update_status": "seeded"
     },
     {
@@ -685,7 +685,7 @@
       "source": "Excel",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258532+00:00",
+      "updated_at": "2026-12-18T14:37:33.054848+00:00",
       "update_status": "seeded"
     },
     {
@@ -705,7 +705,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258586+00:00",
+      "updated_at": "2026-12-18T14:37:33.054890+00:00",
       "update_status": "seeded"
     },
     {
@@ -725,7 +725,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258634+00:00",
+      "updated_at": "2026-12-18T14:37:33.054927+00:00",
       "update_status": "seeded"
     },
     {
@@ -745,7 +745,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258682+00:00",
+      "updated_at": "2026-12-18T14:37:33.054964+00:00",
       "update_status": "seeded"
     },
     {
@@ -765,7 +765,7 @@
       "source": "Excel",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258732+00:00",
+      "updated_at": "2026-12-18T14:37:33.055000+00:00",
       "update_status": "seeded"
     },
     {
@@ -785,7 +785,7 @@
       "source": "Excel",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258774+00:00",
+      "updated_at": "2026-12-18T14:37:33.055039+00:00",
       "update_status": "seeded"
     },
     {
@@ -805,7 +805,7 @@
       "source": "Excel",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258816+00:00",
+      "updated_at": "2026-12-18T14:37:33.055082+00:00",
       "update_status": "seeded"
     },
     {
@@ -825,7 +825,7 @@
       "source": "Excel",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258854+00:00",
+      "updated_at": "2026-12-18T14:37:33.055120+00:00",
       "update_status": "seeded"
     },
     {
@@ -845,7 +845,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258890+00:00",
+      "updated_at": "2026-12-18T14:37:33.055156+00:00",
       "update_status": "seeded"
     },
     {
@@ -865,7 +865,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:30.258926+00:00",
+      "updated_at": "2026-12-18T14:37:33.055195+00:00",
       "update_status": "seeded"
     },
     {
@@ -885,7 +885,7 @@
       "source": "Demo",
       "url": "https://xn--80acbhgcsz3aof5l.xn--p1ai/base_mdv_rudv_albero_megapolis____0.html",
       "image_url": "https://mc.yandex.ru/watch/90975389",
-      "updated_at": "2026-12-18T12:29:30.258966+00:00",
+      "updated_at": "2026-12-18T14:37:33.055239+00:00",
       "update_status": "parsed"
     },
     {
@@ -905,7 +905,7 @@
       "source": "Demo",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:31.763304+00:00",
+      "updated_at": "2026-12-18T14:37:34.781142+00:00",
       "update_status": "seeded"
     },
     {
@@ -925,7 +925,7 @@
       "source": "Demo",
       "url": "https://portika.ru",
       "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png",
-      "updated_at": "2026-12-18T12:29:31.763389+00:00",
+      "updated_at": "2026-12-18T14:37:34.781220+00:00",
       "update_status": "seeded"
     },
     {
@@ -945,7 +945,7 @@
       "source": "Demo",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:31.763463+00:00",
+      "updated_at": "2026-12-18T14:37:34.781297+00:00",
       "update_status": "seeded"
     },
     {
@@ -965,7 +965,7 @@
       "source": "Demo",
       "url": "https://www.velldoris.net/news/techno-black-v-pokrytii-emalux-po-supertsene/",
       "image_url": "https://www.velldoris.net/upload/iblock/c97/c97c9276c35fb5d35859fecdd0f7630b.jpg",
-      "updated_at": "2026-12-18T12:29:31.763516+00:00",
+      "updated_at": "2026-12-18T14:37:34.781359+00:00",
       "update_status": "parsed"
     },
     {
@@ -985,7 +985,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:32.961228+00:00",
+      "updated_at": "2026-12-18T14:37:35.777379+00:00",
       "update_status": "seeded"
     },
     {
@@ -1005,7 +1005,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:32.961328+00:00",
+      "updated_at": "2026-12-18T14:37:35.777456+00:00",
       "update_status": "seeded"
     },
     {
@@ -1025,7 +1025,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:32.961420+00:00",
+      "updated_at": "2026-12-18T14:37:35.777501+00:00",
       "update_status": "seeded"
     },
     {
@@ -1045,7 +1045,7 @@
       "source": "Demo",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:32.961490+00:00",
+      "updated_at": "2026-12-18T14:37:35.777542+00:00",
       "update_status": "seeded"
     },
     {
@@ -1065,7 +1065,7 @@
       "source": "Demo",
       "url": "https://portika.ru",
       "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png",
-      "updated_at": "2026-12-18T12:29:32.961543+00:00",
+      "updated_at": "2026-12-18T14:37:35.777585+00:00",
       "update_status": "seeded"
     },
     {
@@ -1085,7 +1085,7 @@
       "source": "Demo",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:32.961599+00:00",
+      "updated_at": "2026-12-18T14:37:35.777631+00:00",
       "update_status": "seeded"
     },
     {
@@ -1105,7 +1105,7 @@
       "source": "Demo",
       "url": "https://www.velldoris.net/catalog/vkhodnye-dveri/model/lab-5-smart-z6max/",
       "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg",
-      "updated_at": "2026-12-18T12:29:32.961657+00:00",
+      "updated_at": "2026-12-18T14:37:35.777714+00:00",
       "update_status": "fallback"
     },
     {
@@ -1125,7 +1125,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:34.650522+00:00",
+      "updated_at": "2026-12-18T14:37:37.047269+00:00",
       "update_status": "seeded"
     },
     {
@@ -1145,7 +1145,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:34.650597+00:00",
+      "updated_at": "2026-12-18T14:37:37.047348+00:00",
       "update_status": "seeded"
     },
     {
@@ -1165,7 +1165,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:34.650643+00:00",
+      "updated_at": "2026-12-18T14:37:37.047394+00:00",
       "update_status": "seeded"
     },
     {
@@ -1185,7 +1185,7 @@
       "source": "Demo",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:34.650684+00:00",
+      "updated_at": "2026-12-18T14:37:37.047436+00:00",
       "update_status": "seeded"
     },
     {
@@ -1205,7 +1205,7 @@
       "source": "Demo",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:34.650718+00:00",
+      "updated_at": "2026-12-18T14:37:37.047474+00:00",
       "update_status": "seeded"
     },
     {
@@ -1225,7 +1225,7 @@
       "source": "Demo",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:34.650761+00:00",
+      "updated_at": "2026-12-18T14:37:37.047519+00:00",
       "update_status": "seeded"
     },
     {
@@ -1245,7 +1245,7 @@
       "source": "Demo",
       "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/pokrytie/pokrytie-emal/",
       "image_url": "https://www.velldoris.net/upload/medialibrary/296/2968e4f2da740f932fb6610180539cb4.png",
-      "updated_at": "2026-12-18T12:29:34.650807+00:00",
+      "updated_at": "2026-12-18T14:37:37.047568+00:00",
       "update_status": "parsed"
     },
     {
@@ -1265,7 +1265,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:36.258497+00:00",
+      "updated_at": "2026-12-18T14:37:38.456793+00:00",
       "update_status": "seeded"
     },
     {
@@ -1285,7 +1285,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:36.258578+00:00",
+      "updated_at": "2026-12-18T14:37:38.456907+00:00",
       "update_status": "seeded"
     },
     {
@@ -1296,17 +1296,17 @@
       "segment": "Middle+",
       "brand": "Albero",
       "is_ref": false,
-      "model": "Albero Classic 1 Emal",
-      "polotno": 19765.0,
+      "model": "Emal Classic",
+      "polotno": 18200.0,
       "korobka": 1390.0,
       "nalichnik": 810.0,
       "dobor_100": 1050,
-      "komplekt": 21965.0,
+      "komplekt": 20400.0,
       "source": "Demo",
-      "url": "https://xn--80acbhgcsz3aof5l.xn--p1ai/item_mdv_rudv_albero_classic_emal_emalbel__0_82382.html",
+      "url": "https://albero-doors.ru",
       "image_url": "https://mc.yandex.ru/watch/90975389",
-      "updated_at": "2026-12-18T12:29:36.258629+00:00",
-      "update_status": "parsed"
+      "updated_at": "2026-12-18T14:37:38.456974+00:00",
+      "update_status": "seeded"
     },
     {
       "pair_id": 10,
@@ -1325,7 +1325,7 @@
       "source": "Demo",
       "url": "",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:38.355744+00:00",
+      "updated_at": "2026-12-18T14:37:38.457055+00:00",
       "update_status": "seeded"
     },
     {
@@ -1345,7 +1345,7 @@
       "source": "Demo",
       "url": "https://portika.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:38.355808+00:00",
+      "updated_at": "2026-12-18T14:37:38.457103+00:00",
       "update_status": "seeded"
     },
     {
@@ -1365,7 +1365,7 @@
       "source": "Demo",
       "url": "https://dverineva.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:38.355888+00:00",
+      "updated_at": "2026-12-18T14:37:38.457163+00:00",
       "update_status": "seeded"
     },
     {
@@ -1385,7 +1385,7 @@
       "source": "Demo",
       "url": "https://veldoris.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:38.355945+00:00",
+      "updated_at": "2026-12-18T14:37:38.457207+00:00",
       "update_status": "seeded"
     },
     {
@@ -1405,7 +1405,7 @@
       "source": "Demo",
       "url": "https://dveribravo.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:38.355991+00:00",
+      "updated_at": "2026-12-18T14:37:38.457250+00:00",
       "update_status": "seeded"
     },
     {
@@ -1425,7 +1425,7 @@
       "source": "Demo",
       "url": "https://profildoors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:38.356030+00:00",
+      "updated_at": "2026-12-18T14:37:38.457289+00:00",
       "update_status": "seeded"
     },
     {
@@ -1445,7 +1445,7 @@
       "source": "Demo",
       "url": "https://albero-doors.ru",
       "image_url": "",
-      "updated_at": "2026-12-18T12:29:38.356069+00:00",
+      "updated_at": "2026-12-18T14:37:38.457329+00:00",
       "update_status": "seeded"
     }
   ]

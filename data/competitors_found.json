@@ -1,86 +1,68 @@
 {
-  "_updated_at": "2026-12-18 07:18:59 UTC",
-  "items": [
-    {
-      "pair_id": 7,
-      "reference_model": "Dana DZ-50.1 B Alaska",
-      "brand": "Портика",
-      "model": "Porta 50 4AB",
-      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
-      "polotno": 8453,
-      "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png"
-    },
-    {
-      "pair_id": 7,
-      "reference_model": "Dana DZ-50.1 B Alaska",
-      "brand": "Велдорис",
-      "model": "Межкомнатная дверь\n\t\t\tТЕХНО БЛЭК MV1 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tчёрная алюминиевая кромка с 4х сторон",
+  "_updated_at": "2026-12-18 08:47 UTC",
+  "Urban Z": {
+    "Velldoris": {
+      "title": "Techno Black MV1",
       "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
-      "polotno": 14990,
+      "polotno": 14990.0,
       "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg"
-    },
-    {
-      "pair_id": 7,
-      "reference_model": "Dana DZ-50.1 B Alaska",
-      "brand": "ALBERO",
-      "model": "Альберо Line 2 эмаль белая",
-      "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88938.html",
-      "polotno": 16769,
-      "image_url": "https://двериальберо.рф/images/credit.jpg"
-    },
-    {
-      "pair_id": 8,
-      "reference_model": "Geometrica KM 1 Ice",
-      "brand": "Портика",
-      "model": "Porta 50 4AB",
-      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
-      "polotno": 8453,
-      "image_url": "https://portika.ru/assets/images/products/406/porta-50-4ab-alaska.png"
-    },
-    {
-      "pair_id": 8,
-      "reference_model": "Geometrica KM 1 Ice",
-      "brand": "Велдорис",
-      "model": "Межкомнатная дверь\n\t\t\tТЕХНО БЛЭК MV1 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tчёрная алюминиевая кромка с 4х сторон",
-      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
-      "polotno": 14990,
-      "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg"
-    },
-    {
-      "pair_id": 8,
-      "reference_model": "Geometrica KM 1 Ice",
-      "brand": "ALBERO",
-      "model": "Альберо Line 4 эмаль белая",
-      "url": "https://двериальберо.рф/item_mdv_rudv_albero_styleline_emal_emalbel__0_88944.html",
-      "polotno": 17859,
-      "image_url": "https://двериальберо.рф/images/credit.jpg"
-    },
-    {
-      "pair_id": 1,
-      "reference_model": "Atum 7 Black gloss Bianco",
-      "brand": "Портика",
-      "model": "Серия Porta Z",
-      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(glossmatt)/seriya-porta-z/",
-      "polotno": 8925,
-      "image_url": "https://portika.ru/assets/images/products/600/small/porta-50-4ab-white-oak.jpg"
-    },
-    {
-      "pair_id": 1,
-      "reference_model": "Atum 7 Black gloss Bianco",
-      "brand": "Велдорис",
-      "model": "Межкомнатная дверь\n\t\t\tГАЛАНТ FM2 цвет Белый опал покрытие Эмалюкс,\n\t\t\t\tкромка ABS 2мм с 4х сторон, цвет черный",
-      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_11316/",
-      "polotno": 11990,
-      "image_url": "https://static.techvd.ru/img/n/vd/VD01377294/VD01377294001_q75_r800x800.jpg"
-    },
-    {
-      "pair_id": 1,
-      "reference_model": "Atum 7 Black gloss Bianco",
-      "brand": "ALBERO",
-      "model": "межкомнатные двери Альберо status",
-      "url": "https://двериальберо.рф/base_mdv_rudv_albero_status____0.html",
-      "polotno": 17716,
-      "image_url": "https://двериальберо.рф/images/credit.jpg"
     }
-  ]
+  },
+  "Urban 1 V": {
+    "Velldoris": {
+      "title": "Techno Black MV1",
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
+      "polotno": 14990.0,
+      "image_url": "https://static.techvd.ru/img/n/vd/VD1300337/VD1300337001_q75_r800x800.jpg"
+    }
+  },
+  "Бэйсик 1": {
+    "Velldoris": {
+      "title": "Galant FM2",
+      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_11316/",
+      "polotno": 11990.0,
+      "image_url": "https://static.techvd.ru/img/n/vd/VD01377294/VD01377294001_q75_r800x800.jpg"
+    }
+  },
+  "Emalex 1": {},
+  "Emalex ER1": {},
+  "Atum 7 Black gloss Bianco": {
+    "Albero": {
+      "title": "Albero Megapolis",
+      "url": "https://xn--80acbhgcsz3aof5l.xn--p1ai/base_mdv_rudv_albero_megapolis____0.html",
+      "polotno": 5509.0,
+      "image_url": "https://mc.yandex.ru/watch/90975389"
+    }
+  },
+  "Dana DZ-50.1 B Alaska": {
+    "Velldoris": {
+      "title": "Vhodnye Metallicheskie",
+      "url": "https://www.velldoris.net/catalog/vkhodnye-dveri/model/lab-5-smart-z6max/",
+      "polotno": 65100.0,
+      "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg"
+    }
+  },
+  "Geometrica KM 1 Ice": {
+    "Velldoris": {
+      "title": "Vhodnye Metallicheskie",
+      "url": "https://www.velldoris.net/catalog/vkhodnye-dveri/model/lab-5-smart-z6max/",
+      "polotno": 65100.0,
+      "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg"
+    }
+  },
+  "Witon 1": {
+    "Velldoris": {
+      "title": "S Pokrytiem Emal",
+      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/pokrytie/pokrytie-emal/",
+      "polotno": 8900.0,
+      "image_url": "https://www.velldoris.net/upload/medialibrary/296/2968e4f2da740f932fb6610180539cb4.png"
+    },
+    "Albero": {
+      "title": "Albero Classic 1 Emal",
+      "url": "https://xn--80acbhgcsz3aof5l.xn--p1ai/item_mdv_rudv_albero_classic_emal_emalbel__0_82382.html",
+      "polotno": 19765.0,
+      "image_url": "https://mc.yandex.ru/watch/90975389"
+    }
+  },
+  "Эксимер": {}
 }

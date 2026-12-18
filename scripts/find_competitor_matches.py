@@ -451,11 +451,21 @@ def find_candidates_from_sitemap(brand_cfg: dict, competitor_model: str) -> list
             matches.append(normalize_url(u))
     return matches[:15]
 
-
 def verify_and_build(href: str, competitor_model: str) -> dict | None:
     soup = fetch_soup(href)
     if not soup:
         return None
+
+    page_text = soup.get_text(" ", strip=True).lower()
+    bad_words = (
+        "суперцен", "в набор входит", "акция", "распродажа",
+        "новость", "скидка", "специальное предложение"
+    )
+    if any(w in page_text for w in bad_words):
+        return None
+    if re.search(r"\b\d{2}\.\d{2}\.\d{4}\b", page_text):
+        return None
+
     h1 = soup.select_one("h1")
     h1_text = h1.get_text(" ", strip=True) if h1 else ""
     title_text = soup.title.get_text(" ", strip=True) if soup.title else ""
@@ -474,8 +484,9 @@ def verify_and_build(href: str, competitor_model: str) -> dict | None:
         "title": short,
         "url": href,
         "polotno": price,
-        "image_url": extract_image(soup, href),
+        "image_url": extract_image(soup, href)
     }
+
 
 
 def search_product(brand: str, competitor_model: str, used_urls: set[str]) -> dict | None:

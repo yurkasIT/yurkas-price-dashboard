@@ -480,7 +480,7 @@ def verify_and_build(href: str, competitor_model: str) -> dict | None:
     }
 
 
-def search_product(brand: str, competitor_model: str) -> dict | None:
+def search_product(brand: str, competitor_model: str, used_urls: set[str]) -> dict | None:
     cfg = BRANDS.get(brand)
     if not cfg:
         return None
@@ -488,26 +488,25 @@ def search_product(brand: str, competitor_model: str) -> dict | None:
     if not cands:
         cands = find_candidates_from_sitemap(cfg, competitor_model)
     else:
-        # добавляем sitemap-кандидатов как запас
         cands.extend(find_candidates_from_sitemap(cfg, competitor_model))
 
     seen = set()
     for href in cands:
-        if href in seen:
+        norm = normalize_url(href)
+        if norm in seen or norm in used_urls or is_bad_url(norm):
             continue
-        seen.add(href)
-        res = verify_and_build(href, competitor_model)
+        seen.add(norm)
+        res = verify_and_build(norm, competitor_model)
         if res:
             return res
         time.sleep(0.3)
     return None
 
-
 def main():
     seed = json.loads(SEED_FILE.read_text(encoding="utf-8"))
     items = seed.get("items", [])
 
-    tasks: dict[str, dict[str, str]] = {}
+    tasks: dict[str, list[dict]] = {}
     for row in items:
         if row.get("is_ref"):
             continue
@@ -515,18 +514,25 @@ def main():
         brand = str(row.get("brand") or "").strip()
         cm = str(row.get("model") or "").strip()
         if ym and brand and cm:
-            tasks.setdefault(ym, {})[brand] = cm
+            tasks.setdefault(ym, []).append({"brand": brand, "model": cm})
 
     result = {"_updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
+    used_urls_by_brand: dict[str, set[str]] = {}
 
-    for ym, brands in tasks.items():
+    for ym, entries in tasks.items():
         result[ym] = {}
-        for brand, cm in brands.items():
+        for entry in entries:
+            brand = entry["brand"]
+            cm = entry["model"]
             out_key = BRANDS.get(brand, {}).get("out", brand)
-            found = search_product(brand, cm)
+            used = used_urls_by_brand.setdefault(brand, set())
+
+            found = search_product(brand, cm, used)
             if found:
+                norm_url = normalize_url(found["url"])
+                used.add(norm_url)
                 result[ym][out_key] = found
-                print(f"[OK] {ym} -> {brand} ({cm}) => {found['title']} = {found['polotno']} | {found['url']}")
+                print(f"[OK] {ym} -> {brand} ({cm}) => {found['title']} = {found['polotno']}")
             else:
                 print(f"[MISS] {ym} -> {brand} ({cm})")
             time.sleep(0.5)
@@ -535,8 +541,7 @@ def main():
         json.dumps(result, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"[DONE] Записано моделей в competitors_found.json: {len(result) - 1}")
-
+    print(f"[DONE] Уникальных моделей: {sum(len(v) for v in result.values() if isinstance(v, dict))}")
 
 if __name__ == "__main__":
     main()

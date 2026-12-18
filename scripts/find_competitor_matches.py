@@ -368,28 +368,24 @@ def model_matches(candidate: str, competitor_model: str) -> bool:
             return True
     return False
 
-
 def is_bad_url(url: str) -> bool:
     p = urlparse(normalize_url(url))
-    path = p.path.lower()
+    path = p.path.lower().strip("/")
+    if not path:
+        return True
     bad_parts = (
-        "/search", "filter", "seriya-", "/cart", "/basket", "/personal",
+        "/search", "filter", "/cart", "/basket", "/personal",
         "/about", "/contacts", "/oplata", "/dostavka", "/blog", "/news",
         "/articles", "/actions", "/sale", ".pdf", ".jpg", ".png", ".doc"
     )
     if any(b in path for b in bad_parts):
         return True
-    # категории без конкретного товара
-    if path.rstrip("/").count("/") <= 2 and not path.endswith((".html", "/")):
+    if re.search(r"(^|/)seriya-[^/]+/?$", path):
         return True
-    if path.endswith("/") and path.rstrip("/").count("/") <= 3 and any(
-        x in path for x in ("catalog", "mezhkomnatnye", "katalog", "shop")
-    ):
-        # если в конце просто раздел
-        if not re.search(r"\d", path):
+    if path.count("/") <= 2 and any(x in path for x in ("catalog", "mezhkomnatnye", "katalog")):
+        if not re.search(r"[-_]\d+|\d+[a-z]|\.html", path):
             return True
     return False
-
 
 def get_sitemap_urls(sitemap_url: str, depth: int = 0) -> list[str]:
     if sitemap_url in _SITEMAP_CACHE:

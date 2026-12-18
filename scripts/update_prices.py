@@ -196,14 +196,10 @@ def is_product_url(url: str | None) -> bool:
         return False
     if low in ("catalog", "mezhkomnatnyie-dveri", "katalog"):
         return False
-    # Блокируем только пустую страницу серии, но НЕ карточку внутри неё
+    # Блокируем только саму страницу серии, если на ней нет конкретного товара
     if re.search(r"/seriya-[^/]+/?$", low):
         return False
-    if low.count("/") <= 2 and any(x in low for x in ("catalog", "mezhkomnatnye", "katalog")):
-        if not re.search(r"[-_]\d+|\d+[a-z]|\.html", low):
-            return False
     return True
-
 
 def fetch_soup(url: str, timeout: int = 20) -> BeautifulSoup | None:
     req_url = normalize_url(url)

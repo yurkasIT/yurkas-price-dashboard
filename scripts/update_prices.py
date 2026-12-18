@@ -294,7 +294,8 @@ def update_item(seed_row: dict, found_map: dict) -> dict:
     brand = row["brand"]
     found = found_map.get((ym, brand), {})
 
-        found_url = str(found.get("url") or "").strip()
+    # URL: если нашли прямую карточку — ставим её; если нет — не удаляем сайт, а оставляем основной домен
+    found_url = str(found.get("url") or "").strip()
     if found_url:
         row["url"] = found_url
     elif not row.get("url"):
@@ -306,7 +307,7 @@ def update_item(seed_row: dict, found_map: dict) -> dict:
     if found.get("image_url") and not is_excluded_image(found["image_url"]):
         row["image_url"] = found["image_url"]
 
-    # Флаги по умолчанию: цены из Excel считаются за 1 шт
+    # По умолчанию цены из Excel считаются за 1 шт (умножаем на 2.5 и 5)
     row.setdefault("korobka_is_total", False)
     row.setdefault("nalichnik_is_total", False)
 
@@ -324,7 +325,7 @@ def update_item(seed_row: dict, found_map: dict) -> dict:
             row["nalichnik"] = scraped["nalichnik"]
             row["nalichnik_is_total"] = bool(scraped.get("nalichnik_is_total", True))
 
-        elif brand != "Yurkas":
+    elif brand != "Yurkas":
         live_price = None
         page_text = ""
         if row.get("url"):
@@ -333,10 +334,13 @@ def update_item(seed_row: dict, found_map: dict) -> dict:
                 page_text = soup.get_text(" ", strip=True).lower()
                 live_price = extract_price_from_soup(soup)
 
-        is_set_price = any(x in page_text for x in ("цена комплекта", "готовый комплект", "в набор входит"))
+        is_set_price = any(
+            x in page_text
+            for x in ("цена комплекта", "готовый комплект", "в набор входит")
+        )
 
         if live_price and is_set_price:
-            # Это цена комплекта, а не полотна — не умножаем коробку/наличник повторно
+            # Цена указана сразу за комплект — не умножаем коробку и наличник
             row["polotno"] = live_price
             row["korobka"] = 0
             row["nalichnik"] = 0

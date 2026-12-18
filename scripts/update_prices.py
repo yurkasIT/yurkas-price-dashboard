@@ -182,7 +182,6 @@ def normalize_url(url: str) -> str:
         pass
     return url
 
-
 def is_product_url(url: str | None) -> bool:
     if not url:
         return False
@@ -193,10 +192,16 @@ def is_product_url(url: str | None) -> bool:
     if not path:
         return False
     low = path.lower()
-    if any(x in low for x in ("/search", "filter", "seriya-")):
+    if any(x in low for x in ("/search", "filter", "cart", "basket", "login")):
         return False
-    if low.count("/") == 0 and low in ("catalog", "mezhkomnatnyie-dveri"):
+    if low in ("catalog", "mezhkomnatnyie-dveri", "katalog"):
         return False
+    # Блокируем только пустую страницу серии, но НЕ карточку внутри неё
+    if re.search(r"/seriya-[^/]+/?$", low):
+        return False
+    if low.count("/") <= 2 and any(x in low for x in ("catalog", "mezhkomnatnye", "katalog")):
+        if not re.search(r"[-_]\d+|\d+[a-z]|\.html", low):
+            return False
     return True
 
 

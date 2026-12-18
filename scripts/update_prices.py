@@ -294,12 +294,11 @@ def update_item(seed_row: dict, found_map: dict) -> dict:
     brand = row["brand"]
     found = found_map.get((ym, brand), {})
 
-    # URL и картинка из найденного, если есть
-    found_url = str(found.get("url") or "").strip()
+        found_url = str(found.get("url") or "").strip()
     if found_url:
         row["url"] = found_url
-    elif is_root_url(row.get("url")):
-        row["url"] = ""
+    elif not row.get("url"):
+        row["url"] = BRAND_URLS.get(brand, "")
 
     if found.get("title"):
         row["model"] = pretty_model(found["title"])
@@ -325,13 +324,26 @@ def update_item(seed_row: dict, found_map: dict) -> dict:
             row["nalichnik"] = scraped["nalichnik"]
             row["nalichnik_is_total"] = bool(scraped.get("nalichnik_is_total", True))
 
-    elif brand != "Yurkas":
+        elif brand != "Yurkas":
         live_price = None
+        page_text = ""
         if row.get("url"):
             soup = fetch_soup(row["url"])
-            live_price = extract_price_from_soup(soup)
+            if soup:
+                page_text = soup.get_text(" ", strip=True).lower()
+                live_price = extract_price_from_soup(soup)
 
-        if live_price:
+        is_set_price = any(x in page_text for x in ("цена комплекта", "готовый комплект", "в набор входит"))
+
+        if live_price and is_set_price:
+            # Это цена комплекта, а не полотна — не умножаем коробку/наличник повторно
+            row["polotno"] = live_price
+            row["korobka"] = 0
+            row["nalichnik"] = 0
+            row["korobka_is_total"] = True
+            row["nalichnik_is_total"] = True
+            status = "set_price"
+        elif live_price:
             row["polotno"] = live_price
             status = "parsed"
         elif found.get("polotno"):

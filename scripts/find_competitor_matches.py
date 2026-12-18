@@ -18,32 +18,40 @@ HEADERS = {
 }
 
 CATALOGS = {
-    "Portika": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/",
-    "Velldoris": "https://velldoris.net/catalog/mezhkomnatnye-dveri/",
-    "Albero": "https://двериальберо.рф/base_mdv_rudv_albero_styleline____0.html",
+    "Портика": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/",
+    "Велдорис": "https://velldoris.net/catalog/mezhkomnatnye-dveri/",
+    "ALBERO": "https://двериальберо.рф/base_mdv_rudv_albero_styleline____0.html",
 }
 
 BAD_IMG_PARTS = (
     "logo", "icon", "svg", "banner", "baneri", "avatar",
     "mc.yandex", "social-cover", "pixel", "counter",
     "albero.gif", "prazdniki", "elka", "ruchka", "colors",
+    "/images/credit.jpg",
 )
+
+# Укажи сюда актуальные pair_id из data/seed_items.json для каждой эталонной модели
+MODEL_PAIR_IDS = {
+    "Dana DZ-50.1 B Alaska": 7,
+    "Geometrica KM 1 Ice": 8,
+    "Atum 7 Black gloss Bianco": 1,
+}
 
 TARGETS = {
     "Dana DZ-50.1 B Alaska": {
-        "Portika": ["porta-50", "porta 50", "alaska", "бел"],
-        "Velldoris": ["техно", "блэк", "белый опал", "кромк"],
-        "Albero": ["line 2", "line 1", "эмаль белая"],
+        "Портика": ["porta-50", "porta 50", "alaska", "бел"],
+        "Велдорис": ["техно", "блэк", "белый опал", "кромк"],
+        "ALBERO": ["line 2", "line 1", "эмаль белая"],
     },
     "Geometrica KM 1 Ice": {
-        "Portika": ["porta-50", "porta", "alaska", "бел"],
-        "Velldoris": ["техно", "молдинг", "белый опал", "эмалюкс"],
-        "Albero": ["line 4", "line 3", "эмаль белая"],
+        "Портика": ["porta-50", "porta", "alaska", "бел"],
+        "Велдорис": ["техно", "молдинг", "белый опал", "эмалюкс"],
+        "ALBERO": ["line 4", "line 3", "эмаль белая"],
     },
     "Atum 7 Black gloss Bianco": {
-        "Portika": ["gloss", "стекло", "черн", "глян", "black"],
-        "Velldoris": ["галант", "стекло", "лакобель", "черн", "бел"],
-        "Albero": ["line 4", "line 3", "status", "графит", "черн"],
+        "Портика": ["gloss", "стекло", "черн", "глян", "black"],
+        "Велдорис": ["галант", "стекло", "лакобель", "черн", "бел"],
+        "ALBERO": ["line 4", "line 3", "status", "графит", "черн"],
     },
 }
 
@@ -52,10 +60,11 @@ def fetch_html(url: str) -> str:
     session = requests.Session()
     resp = session.get(url, headers=HEADERS, timeout=20, allow_redirects=True)
     resp.raise_for_status()
+    resp.encoding = resp.apparent_encoding or "utf-8"
     return resp.text
 
 
-def parse_price(text: str):
+def parse_price(text: str | None):
     if not text:
         return None
     m = re.search(r"(\d[\d\s\u00a0]{2,})\s*(?:₽|руб|р\.)", text, re.I)
@@ -100,7 +109,7 @@ def score_link(title: str, url: str, keywords: list[str]) -> int:
     return score
 
 
-def is_good_img(src: str) -> bool:
+def is_good_img(src: str | None) -> bool:
     if not src:
         return False
     low = src.lower()
@@ -140,14 +149,52 @@ def extract_details(url: str):
     }
 
 
+def index_previous_items(prev_raw) -> dict[tuple[str, str], dict]:
+    entries = []
+    if isinstance(prev_raw, dict):
+        if isinstance(prev_raw.get("items"), list):
+            entries = prev_raw["items"]
+        else:
+            for model_name, brands in prev_raw.items():
+                if model_name.startswith("_") or not isinstance(brands, dict):
+                    continue
+                pair_id = MODEL_PAIR_IDS.get(model_name)
+                for brand, payload in brands.items():
+                    if isinstance(payload, dict):
+                        entries.append({
+                            "pair_id": pair_id,
+                            "brand": brand,
+                            "model": payload.get("title") or payload.get("model"),
+                            "url": payload.get("url"),
+                            "polotno": payload.get("polotno"),
+                            "image_url": payload.get("image_url"),
+                        })
+    elif isinstance(prev_raw, list):
+        entries = prev_raw
+
+    index = {}
+    for item in entries:
+        if not isinstance(item, dict):
+            continue
+        key = (
+            str(item.get("pair_id") or "").strip(),
+            str(item.get("brand") or "").strip().lower(),
+        )
+        if key[0] and key[1]:
+            index[key] = item
+    return index
+
+
 def main():
     out_path = Path("data/competitors_found.json")
-    prev = {}
+    prev_raw = {}
     if out_path.exists():
         try:
-            prev = json.loads(out_path.read_text(encoding="utf-8"))
+            prev_raw = json.loads(out_path.read_text(encoding="utf-8"))
         except Exception:
-            prev = {}
+            prev_raw = {}
+
+    prev_index = index_previous_items(prev_raw)
 
     catalog_cache = {}
     for comp_name, cat_url in CATALOGS.items():
@@ -156,12 +203,12 @@ def main():
         except Exception as e:
             catalog_cache[comp_name] = {"error": str(e)}
 
-    results = {"_updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")}
+    items = []
     for model_name, comp_keywords in TARGETS.items():
-        results[model_name] = {}
-        prev_model = prev.get(model_name, {}) if isinstance(prev, dict) else {}
-
+        pair_id = MODEL_PAIR_IDS.get(model_name)
         for comp_name, keywords in comp_keywords.items():
+            key = (str(pair_id or "").strip(), comp_name.strip().lower())
+            prev_item = prev_index.get(key, {})
             cached = catalog_cache.get(comp_name)
             fresh = None
 
@@ -177,16 +224,28 @@ def main():
                     if "error" not in details:
                         fresh = details
 
-            if fresh is not None:
-                results[model_name][comp_name] = fresh
-            elif isinstance(prev_model.get(comp_name), dict) and "error" not in prev_model[comp_name]:
-                results[model_name][comp_name] = prev_model[comp_name]
-            else:
-                results[model_name][comp_name] = fresh
+            record = {
+                "pair_id": pair_id,
+                "reference_model": model_name,
+                "brand": comp_name,
+                "model": (fresh or {}).get("title") or prev_item.get("model") or model_name,
+                "url": (fresh or {}).get("url") or prev_item.get("url") or "",
+                "polotno": (fresh or {}).get("polotno") or prev_item.get("polotno"),
+                "image_url": (fresh or {}).get("image_url") or prev_item.get("image_url") or "",
+            }
+            for extra in ("korobka", "nalichnik", "dobor_100", "scrape"):
+                if prev_item.get(extra) is not None:
+                    record[extra] = prev_item[extra]
+            items.append(record)
+
+    payload = {
+        "_updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "items": items,
+    }
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps(results, ensure_ascii=False, indent=2))
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -48,17 +48,55 @@ BRAND_URLS = {
 EXCLUDED_IMAGE_PARTS = ("/images/credit.jpg",)
 _SOUP_CACHE: dict[str, BeautifulSoup | None] = {}
 
+BRAND_ALIASES = {
+    "portika": "портика",
+    "портика": "портика",
+    "dverineva": "двери нева",
+    "двери нева": "двери нева",
+    "neva": "двери нева",
+    "velldoris": "велдорис",
+    "veldoris": "велдорис",
+    "велдорис": "велдорис",
+    "bravo": "браво",
+    "браво": "браво",
+    "profildoors": "profildoors",
+    "albero": "albero",
+    "альберо": "albero",
+}
 
-def parse_price(raw_text: str | None) -> float | None:
+
+def normalize_text(value) -> str:
+    return re.sub(r"\s+", " ", str(value or "").strip().lower().replace("ё", "е"))
+
+
+def normalize_brand(value) -> str:
+    n = normalize_text(value)
+    return BRAND_ALIASES.get(n, n)
+
+
+def parse_price(raw_text) -> float | None:
     if raw_text is None:
         return None
     if isinstance(raw_text, (int, float)):
         val = float(raw_text)
         return val if val > 0 else None
-    cleaned = re.sub(r"[^\d,.]", "", str(raw_text)).replace(" ", "").replace(",", ".")
-    parts = cleaned.split(".")
-    if len(parts) > 2:
-        cleaned = "".join(parts[:-1]) + "." + parts[-1]
+
+    s = str(raw_text).strip()
+    if not s:
+        return None
+
+    cleaned = re.sub(r"[^\d,.]", "", s)
+    if not cleaned:
+        return None
+
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", cleaned):
+        cleaned = re.sub(r"[.,]", "", cleaned)
+    else:
+        cleaned = cleaned.replace(" ", "").replace(",", ".")
+        parts = cleaned.split(".")
+        if len(parts) > 2:
+            cleaned = "".join(parts[:-1]) + "." + parts[-1]
+
     try:
         val = float(cleaned)
         return val if val > 0 else None
@@ -80,9 +118,41 @@ def is_excluded_image(url: str | None) -> bool:
     return any(part in low for part in EXCLUDED_IMAGE_PARTS)
 
 
-def fetch_soup(url: str, timeout: int = 20) -> BeautifulSoup | None:
+def normalize_url(url: str) -> str:
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=timeout)
+        p = urlparse(url)
+        host = p.hostname or ""
+        if any(ord(ch) > 127 for ch in host):
+            ascii_host = host.encode("idna").decode("ascii")
+            netloc = p.netloc.replace(host, ascii_host)
+            return p._replace(netloc=netloc).geturl()
+    except Exception:
+        pass
+    return url
+
+
+def is_product_url(url: str | None) -> bool:
+    if not url:
+        return False
+    u = normalize_url(url)
+    p = urlparse(u)
+    if p.scheme not in ("http", "https"):
+        return False
+    path = p.path.strip("/")
+    if not path:
+        return False
+    low = path.lower()
+    if any(x in low for x in ("/search", "search/", "filter", "seriya-")):
+        return False
+    if low.count("/") == 0 and low in ("catalog", "mezhkomnatnyie-dveri"):
+        return False
+    return True
+
+
+def fetch_soup(url: str, timeout: int = 20) -> BeautifulSoup | None:
+    req_url = normalize_url(url)
+    try:
+        resp = requests.get(req_url, headers=HEADERS, timeout=timeout)
         resp.raise_for_status()
         resp.encoding = resp.apparent_encoding or "utf-8"
         return BeautifulSoup(resp.text, "html.parser")
@@ -92,21 +162,89 @@ def fetch_soup(url: str, timeout: int = 20) -> BeautifulSoup | None:
 
 
 def get_cached_soup(url: str, timeout: int = 20) -> BeautifulSoup | None:
-    if url not in _SOUP_CACHE:
-        _SOUP_CACHE[url] = fetch_soup(url, timeout=timeout)
-    return _SOUP_CACHE[url]
+    req_url = normalize_url(url)
+    if req_url not in _SOUP_CACHE:
+        _SOUP_CACHE[req_url] = fetch_soup(req_url, timeout=timeout)
+    return _SOUP_CACHE[req_url]
+
+
+def _iter_json_ld_prices(obj):
+    stack = [obj]
+    while stack:
+        cur = stack.pop()
+        if isinstance(cur, dict):
+            for key in ("price", "lowPrice", "highPrice"):
+                if key in cur:
+                    val = parse_price(cur[key])
+                    if val:
+                        yield val
+            stack.extend(cur.values())
+        elif isinstance(cur, list):
+            stack.extend(cur)
+
+
+def extract_price_from_soup(soup: BeautifulSoup) -> float | None:
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(script.string or "")
+        except Exception:
+            continue
+        for val in _iter_json_ld_prices(data):
+            return val
+
+    for sel in (
+        'meta[property="product:price:amount"]',
+        'meta[itemprop="price"]',
+        '[itemprop="price"]',
+        'span.product-detail__prices-value[data-prop-bind-name="mainPrice"]',
+        '.product-detail__prices-wrapper > .product-detail__prices-value:not(.product-detail__prices-value--old)',
+        '.product-price:not(.old)',
+        '.price:not(.old)',
+        '.woocommerce-Price-amount',
+        '[data-price]',
+    ):
+        for el in soup.select(sel):
+            cls = " ".join(el.get("class") or []).lower()
+            if "old" in cls or "strike" in cls or "through" in cls:
+                continue
+            raw = el.get("content") or el.get("data-price") or el.get_text(" ", strip=True)
+            val = parse_price(raw)
+            if val:
+                return val
+
+    text = soup.get_text(" ", strip=True)
+    patterns = [
+        r"Итого[:\s]*([\d\s]{3,10}(?:[.,]\d{2})?)\s*(?:₽|руб)",
+        r"за\s*([\d\s]{3,10})\s*руб",
+        r"(?:цена|стоимость)[^\d]{0,40}([\d\s]{3,10}(?:[.,]\d{2})?)\s*(?:₽|руб)",
+        r"([\d\s]{4,10})\s*(?:₽|руб\.?)",
+    ]
+    for pat in patterns:
+        for m in re.finditer(pat, text, re.I):
+            val = parse_price(m.group(1))
+            if val:
+                return val
+    return None
 
 
 def scrape_price_from_page(url: str, css_selector: str | None = None) -> float | None:
-    if not url or not css_selector:
+    if not url:
+        return None
+    if not css_selector and not is_product_url(url):
         return None
     soup = get_cached_soup(url)
     if not soup:
         return None
-    el = soup.select_one(css_selector)
-    if not el:
-        return None
-    return parse_price(el.get_text(" ", strip=True))
+
+    if css_selector:
+        el = soup.select_one(css_selector)
+        if el:
+            raw = el.get("content") or el.get_text(" ", strip=True)
+            val = parse_price(raw)
+            if val:
+                return val
+
+    return extract_price_from_soup(soup)
 
 
 def scrape_image_from_page(
@@ -176,6 +314,24 @@ def load_competitors_found() -> dict[tuple[str, str], dict]:
     return index
 
 
+def load_competitors_found_model_map() -> dict[tuple[str, str], dict]:
+    raw = load_json_safe(COMPETITORS_FOUND_FILE)
+    if not isinstance(raw, dict):
+        return {}
+
+    result: dict[tuple[str, str], dict] = {}
+    for yurkas_model, brands in raw.items():
+        if str(yurkas_model).startswith("_") or not isinstance(brands, dict):
+            continue
+        ym = normalize_text(yurkas_model)
+        for brand_key, data in brands.items():
+            if not isinstance(data, dict):
+                continue
+            brand_norm = normalize_brand(brand_key)
+            result[(ym, brand_norm)] = data
+    return result
+
+
 def load_previous_prices_index() -> tuple[dict[str, dict], dict[tuple[str, str], dict]]:
     raw = load_json_safe(PRICES_FILE)
     items = raw.get("items") if isinstance(raw, dict) else []
@@ -218,6 +374,7 @@ def load_base_items(
         return list(prev_by_row.values())
 
     found_by_pair_brand = load_competitors_found()
+    found_model_map = load_competitors_found_model_map()
     merged: list[dict] = []
 
     for seed_row in seed_items:
@@ -240,6 +397,21 @@ def load_base_items(
             ):
                 row["image_url"] = prev["image_url"]
 
+        if not row.get("is_ref"):
+            model_key = (
+                normalize_text(row.get("yurkas_model")),
+                normalize_brand(row.get("brand")),
+            )
+            found_data = found_model_map.get(model_key)
+            if found_data:
+                row["_found_data"] = found_data
+                found_url = str(found_data.get("url") or "").strip()
+                if found_url and is_product_url(found_url):
+                    row["url"] = found_url
+                img = str(found_data.get("image_url") or "").strip()
+                if img and not is_excluded_image(img):
+                    row["image_url"] = img
+
         row["komplekt"] = compute_komplekt(row)
         merged.append(row)
 
@@ -248,6 +420,8 @@ def load_base_items(
 
 def update_item_prices(item: dict, prev_by_row: dict[str, dict]) -> dict:
     updated = copy.deepcopy(item)
+    found_data = updated.pop("_found_data", None) or {}
+
     key = make_row_key(updated)
     prev = prev_by_row.get(key, {})
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -255,28 +429,55 @@ def update_item_prices(item: dict, prev_by_row: dict[str, dict]) -> dict:
     scrape_cfg = updated.get("scrape") if isinstance(updated.get("scrape"), dict) else {}
     any_scraped = False
     any_failed = False
+    attempted_any = False
+
+    found_url = str(found_data.get("url") or "").strip()
+    found_url_ok = bool(found_url and is_product_url(found_url))
+    found_polotno = parse_price(found_data.get("polotno")) if found_url_ok else None
 
     for field in ("polotno", "korobka", "nalichnik"):
         field_cfg = scrape_cfg.get(field)
-        old_val = parse_price(updated.get(field))
-        if old_val is None:
-            old_val = parse_price(prev.get(field))
+        old_val = parse_price(prev.get(field)) or parse_price(updated.get(field))
+        scraped_val = None
+        attempted = False
 
-        if isinstance(field_cfg, dict) and field_cfg.get("url") and field_cfg.get("selector"):
+        if isinstance(field_cfg, dict) and field_cfg.get("url"):
             page_url = urljoin(updated.get("url") or "", field_cfg["url"])
-            scraped_val = scrape_price_from_page(page_url, field_cfg["selector"])
-            if is_sane_price_change(old_val, scraped_val):
-                updated[field] = scraped_val
-                any_scraped = True
-            else:
+            scraped_val = scrape_price_from_page(page_url, field_cfg.get("selector"))
+            attempted = True
+            time.sleep(0.4)
+        elif field == "polotno" and is_product_url(updated.get("url")):
+            scraped_val = scrape_price_from_page(updated["url"], None)
+            attempted = True
+            time.sleep(0.4)
+
+        if attempted:
+            attempted_any = True
+
+        if is_sane_price_change(old_val, scraped_val):
+            updated[field] = scraped_val
+            any_scraped = True
+            continue
+
+        if (
+            field == "polotno"
+            and found_polotno is not None
+            and is_sane_price_change(old_val, found_polotno)
+        ):
+            updated[field] = found_polotno
+            any_scraped = True
+            if attempted:
                 any_failed = True
-                if old_val is not None:
-                    updated[field] = old_val
-                print(
-                    f"[WARN] Не удалось распарсить '{field}' для {updated.get('brand')} {updated.get('model')} "
-                    f"(scraped={scraped_val}, old={old_val}, selector={field_cfg.get('selector')})"
-                )
-            time.sleep(0.6)
+            continue
+
+        if attempted:
+            any_failed = True
+            if old_val is not None:
+                updated[field] = old_val
+            print(
+                f"[WARN] Не удалось распарсить '{field}' для {updated.get('brand')} "
+                f"{updated.get('model')} (scraped={scraped_val}, found={found_polotno}, old={old_val})"
+            )
         elif old_val is not None:
             updated[field] = old_val
 
@@ -298,7 +499,7 @@ def update_item_prices(item: dict, prev_by_row: dict[str, dict]) -> dict:
         updated["update_status"] = "parsed"
     elif any_scraped and any_failed:
         updated["update_status"] = "partial_fallback"
-    elif scrape_cfg:
+    elif attempted_any:
         updated["update_status"] = "fallback"
     else:
         updated["update_status"] = updated.get("update_status") or "seeded"
@@ -330,7 +531,11 @@ def run() -> None:
     )
 
     seed_raw = load_json_safe(SEED_FILE)
-    seed_meta = seed_raw.get("meta") if isinstance(seed_raw, dict) and isinstance(seed_raw.get("meta"), dict) else {}
+    seed_meta = (
+        seed_raw.get("meta")
+        if isinstance(seed_raw, dict) and isinstance(seed_raw.get("meta"), dict)
+        else {}
+    )
 
     payload = {
         "meta": {

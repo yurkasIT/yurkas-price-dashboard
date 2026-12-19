@@ -5,8 +5,8 @@
     "region": "Российская Федерация",
     "size": "800x2000",
     "currency": "RUB",
-    "last_updated": "19.12.2026 01:06 МСК",
-    "last_updated_utc": "2026-12-18T22:06:31.104393+00:00",
+    "last_updated": "19.12.2026 15:04 МСК",
+    "last_updated_utc": "2026-12-19T12:04:41.610605+00:00",
     "update_schedule": "Ежедневно в 09:00 МСК (GitHub Actions)",
     "set_formula_label": "Полотно + 2,5 × Коробка + 5 × Наличник",
     "data_status": "Автообновление по расписанию"
@@ -66,7 +66,7 @@
       },
       "korobka_is_total": true,
       "nalichnik_is_total": true,
-      "updated_at": "2026-12-18T22:03:57.660848+00:00",
+      "updated_at": "2026-12-19T12:02:26.088274+00:00",
       "update_status": "parsed"
     },
     {
@@ -88,7 +88,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:03:58.923721+00:00",
+      "updated_at": "2026-12-19T12:02:27.299345+00:00",
       "update_status": "seeded"
     },
     {
@@ -110,7 +110,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:00.458531+00:00",
+      "updated_at": "2026-12-19T12:02:29.461376+00:00",
       "update_status": "seeded"
     },
     {
@@ -132,8 +132,8 @@
       "image_url": "https://static.techvd.ru/img/n/vd/VD082564/VD082564002_q75_r800x800.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:08.674015+00:00",
-      "update_status": "partial_fallback"
+      "updated_at": "2026-12-19T12:02:31.309242+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 1,
@@ -154,7 +154,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:09.433408+00:00",
+      "updated_at": "2026-12-19T12:02:32.425923+00:00",
       "update_status": "seeded"
     },
     {
@@ -176,7 +176,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:23.042649+00:00",
+      "updated_at": "2026-12-19T12:02:33.408932+00:00",
       "update_status": "seeded"
     },
     {
@@ -198,7 +198,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:24.926944+00:00",
+      "updated_at": "2026-12-19T12:02:35.717805+00:00",
       "update_status": "seeded"
     },
     {
@@ -220,7 +220,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:25.950111+00:00",
+      "updated_at": "2026-12-19T12:02:36.977368+00:00",
       "update_status": "seeded"
     },
     {
@@ -242,7 +242,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:27.092100+00:00",
+      "updated_at": "2026-12-19T12:02:38.066429+00:00",
       "update_status": "seeded"
     },
     {
@@ -264,7 +264,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:28.507107+00:00",
+      "updated_at": "2026-12-19T12:02:39.946373+00:00",
       "update_status": "seeded"
     },
     {
@@ -286,8 +286,8 @@
       "image_url": "https://static.techvd.ru/img/n/vd/VD01379225/VD01379225001_q75_r800x800.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:40.006516+00:00",
-      "update_status": "partial_fallback"
+      "updated_at": "2026-12-19T12:02:41.726702+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 2,
@@ -308,7 +308,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:40.887040+00:00",
+      "updated_at": "2026-12-19T12:02:42.719710+00:00",
       "update_status": "seeded"
     },
     {
@@ -330,7 +330,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:49.102614+00:00",
+      "updated_at": "2026-12-19T12:02:43.731315+00:00",
       "update_status": "seeded"
     },
     {
@@ -352,7 +352,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:50.966123+00:00",
+      "updated_at": "2026-12-19T12:02:45.864051+00:00",
       "update_status": "seeded"
     },
     {
@@ -374,7 +374,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:51.888074+00:00",
+      "updated_at": "2026-12-19T12:02:47.037428+00:00",
       "update_status": "seeded"
     },
     {
@@ -396,7 +396,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:52.946149+00:00",
+      "updated_at": "2026-12-19T12:02:48.211436+00:00",
       "update_status": "seeded"
     },
     {
@@ -418,7 +418,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:54.399638+00:00",
+      "updated_at": "2026-12-19T12:02:50.239396+00:00",
       "update_status": "seeded"
     },
     {
@@ -440,7 +440,7 @@
       "image_url": "https://static.techvd.ru/img/n/vd/VD1301531/VD1301531002_q75_r800x800.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:56.973891+00:00",
+      "updated_at": "2026-12-19T12:02:51.857031+00:00",
       "update_status": "parsed"
     },
     {
@@ -462,7 +462,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:57.684272+00:00",
+      "updated_at": "2026-12-19T12:02:52.878104+00:00",
       "update_status": "seeded"
     },
     {
@@ -484,7 +484,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:04:59.111887+00:00",
+      "updated_at": "2026-12-19T12:02:53.838042+00:00",
       "update_status": "seeded"
     },
     {
@@ -506,7 +506,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:00.885060+00:00",
+      "updated_at": "2026-12-19T12:02:56.069919+00:00",
       "update_status": "seeded"
     },
     {
@@ -528,7 +528,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:01.850463+00:00",
+      "updated_at": "2026-12-19T12:02:57.231771+00:00",
       "update_status": "seeded"
     },
     {
@@ -550,7 +550,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:02.981716+00:00",
+      "updated_at": "2026-12-19T12:02:58.438972+00:00",
       "update_status": "seeded"
     },
     {
@@ -572,7 +572,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:04.616191+00:00",
+      "updated_at": "2026-12-19T12:03:00.661964+00:00",
       "update_status": "seeded"
     },
     {
@@ -594,7 +594,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:14.636931+00:00",
+      "updated_at": "2026-12-19T12:03:10.682523+00:00",
       "update_status": "seeded"
     },
     {
@@ -616,7 +616,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:15.497094+00:00",
+      "updated_at": "2026-12-19T12:03:13.221357+00:00",
       "update_status": "seeded"
     },
     {
@@ -638,7 +638,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:16.271867+00:00",
+      "updated_at": "2026-12-19T12:03:14.195053+00:00",
       "update_status": "seeded"
     },
     {
@@ -660,7 +660,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:18.170844+00:00",
+      "updated_at": "2026-12-19T12:03:16.462004+00:00",
       "update_status": "seeded"
     },
     {
@@ -682,7 +682,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:18.845736+00:00",
+      "updated_at": "2026-12-19T12:03:17.787617+00:00",
       "update_status": "seeded"
     },
     {
@@ -704,7 +704,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:19.876587+00:00",
+      "updated_at": "2026-12-19T12:03:18.859279+00:00",
       "update_status": "seeded"
     },
     {
@@ -726,7 +726,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:21.428216+00:00",
+      "updated_at": "2026-12-19T12:03:20.864563+00:00",
       "update_status": "seeded"
     },
     {
@@ -748,7 +748,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:31.440292+00:00",
+      "updated_at": "2026-12-19T12:03:30.889189+00:00",
       "update_status": "seeded"
     },
     {
@@ -770,7 +770,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:32.226674+00:00",
+      "updated_at": "2026-12-19T12:03:31.918381+00:00",
       "update_status": "seeded"
     },
     {
@@ -792,7 +792,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:33.026678+00:00",
+      "updated_at": "2026-12-19T12:03:32.917542+00:00",
       "update_status": "seeded"
     },
     {
@@ -814,7 +814,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:34.744618+00:00",
+      "updated_at": "2026-12-19T12:03:35.197041+00:00",
       "update_status": "seeded"
     },
     {
@@ -836,7 +836,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:35.807907+00:00",
+      "updated_at": "2026-12-19T12:03:36.385849+00:00",
       "update_status": "seeded"
     },
     {
@@ -858,7 +858,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:36.902425+00:00",
+      "updated_at": "2026-12-19T12:03:37.359728+00:00",
       "update_status": "seeded"
     },
     {
@@ -880,7 +880,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:38.471103+00:00",
+      "updated_at": "2026-12-19T12:03:39.317174+00:00",
       "update_status": "seeded"
     },
     {
@@ -902,7 +902,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:48.493388+00:00",
+      "updated_at": "2026-12-19T12:03:49.340749+00:00",
       "update_status": "seeded"
     },
     {
@@ -924,7 +924,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:49.027882+00:00",
+      "updated_at": "2026-12-19T12:03:50.382044+00:00",
       "update_status": "seeded"
     },
     {
@@ -946,7 +946,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:49.747854+00:00",
+      "updated_at": "2026-12-19T12:03:51.376944+00:00",
       "update_status": "seeded"
     },
     {
@@ -968,7 +968,7 @@
       "image_url": "https://mc.yandex.ru/watch/90975389",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:51.206132+00:00",
+      "updated_at": "2026-12-19T12:03:53.128180+00:00",
       "update_status": "partial_fallback"
     },
     {
@@ -990,7 +990,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:52.143112+00:00",
+      "updated_at": "2026-12-19T12:03:54.255886+00:00",
       "update_status": "seeded"
     },
     {
@@ -1012,7 +1012,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:52.730786+00:00",
+      "updated_at": "2026-12-19T12:03:55.529411+00:00",
       "update_status": "seeded"
     },
     {
@@ -1034,7 +1034,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:54.284183+00:00",
+      "updated_at": "2026-12-19T12:03:57.354217+00:00",
       "update_status": "seeded"
     },
     {
@@ -1056,7 +1056,7 @@
       "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:55.196113+00:00",
+      "updated_at": "2026-12-19T12:03:58.706688+00:00",
       "update_status": "partial_fallback"
     },
     {
@@ -1078,7 +1078,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:55.979980+00:00",
+      "updated_at": "2026-12-19T12:03:59.365679+00:00",
       "update_status": "seeded"
     },
     {
@@ -1100,7 +1100,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:56.841181+00:00",
+      "updated_at": "2026-12-19T12:04:00.391128+00:00",
       "update_status": "seeded"
     },
     {
@@ -1122,7 +1122,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:58.612238+00:00",
+      "updated_at": "2026-12-19T12:04:02.551453+00:00",
       "update_status": "seeded"
     },
     {
@@ -1144,7 +1144,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:05:59.546981+00:00",
+      "updated_at": "2026-12-19T12:04:03.738235+00:00",
       "update_status": "seeded"
     },
     {
@@ -1166,7 +1166,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:00.825384+00:00",
+      "updated_at": "2026-12-19T12:04:04.890263+00:00",
       "update_status": "seeded"
     },
     {
@@ -1188,7 +1188,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:02.681330+00:00",
+      "updated_at": "2026-12-19T12:04:06.811713+00:00",
       "update_status": "seeded"
     },
     {
@@ -1210,7 +1210,7 @@
       "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:03.629237+00:00",
+      "updated_at": "2026-12-19T12:04:07.917718+00:00",
       "update_status": "partial_fallback"
     },
     {
@@ -1232,7 +1232,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:04.378409+00:00",
+      "updated_at": "2026-12-19T12:04:08.842557+00:00",
       "update_status": "seeded"
     },
     {
@@ -1254,7 +1254,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:05.129774+00:00",
+      "updated_at": "2026-12-19T12:04:10.117356+00:00",
       "update_status": "seeded"
     },
     {
@@ -1276,7 +1276,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:06.787737+00:00",
+      "updated_at": "2026-12-19T12:04:12.257285+00:00",
       "update_status": "seeded"
     },
     {
@@ -1298,7 +1298,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:07.767679+00:00",
+      "updated_at": "2026-12-19T12:04:13.609874+00:00",
       "update_status": "seeded"
     },
     {
@@ -1320,7 +1320,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:09.043249+00:00",
+      "updated_at": "2026-12-19T12:04:14.556889+00:00",
       "update_status": "seeded"
     },
     {
@@ -1342,7 +1342,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:10.616002+00:00",
+      "updated_at": "2026-12-19T12:04:16.843714+00:00",
       "update_status": "seeded"
     },
     {
@@ -1364,7 +1364,7 @@
       "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:11.331382+00:00",
+      "updated_at": "2026-12-19T12:04:17.915462+00:00",
       "update_status": "partial_fallback"
     },
     {
@@ -1386,7 +1386,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:12.111301+00:00",
+      "updated_at": "2026-12-19T12:04:19.876691+00:00",
       "update_status": "seeded"
     },
     {
@@ -1408,7 +1408,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:12.929668+00:00",
+      "updated_at": "2026-12-19T12:04:20.928404+00:00",
       "update_status": "seeded"
     },
     {
@@ -1430,7 +1430,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:14.278777+00:00",
+      "updated_at": "2026-12-19T12:04:23.185584+00:00",
       "update_status": "seeded"
     },
     {
@@ -1452,7 +1452,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:15.001587+00:00",
+      "updated_at": "2026-12-19T12:04:24.435735+00:00",
       "update_status": "seeded"
     },
     {
@@ -1474,7 +1474,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:16.336634+00:00",
+      "updated_at": "2026-12-19T12:04:25.105757+00:00",
       "update_status": "seeded"
     },
     {
@@ -1496,7 +1496,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:17.873442+00:00",
+      "updated_at": "2026-12-19T12:04:27.045021+00:00",
       "update_status": "seeded"
     },
     {
@@ -1518,7 +1518,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:27.891376+00:00",
+      "updated_at": "2026-12-19T12:04:37.066762+00:00",
       "update_status": "seeded"
     },
     {
@@ -1540,7 +1540,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:28.426276+00:00",
+      "updated_at": "2026-12-19T12:04:38.777692+00:00",
       "update_status": "seeded"
     },
     {
@@ -1562,7 +1562,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:29.167076+00:00",
+      "updated_at": "2026-12-19T12:04:39.532923+00:00",
       "update_status": "seeded"
     },
     {
@@ -1584,7 +1584,7 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-18T22:06:31.104374+00:00",
+      "updated_at": "2026-12-19T12:04:41.610582+00:00",
       "update_status": "seeded"
     }
   ]

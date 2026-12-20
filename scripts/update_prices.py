@@ -1,5 +1,4 @@
 import copy
-import hashlib
 import json
 import os
 import re
@@ -15,7 +14,7 @@ DATA_DIR = ROOT_DIR / "data"
 HISTORY_DIR = DATA_DIR / "history"
 PRICES_FILE = DATA_DIR / "prices.json"
 SEED_FILE = DATA_DIR / "seed_items.json"
-COMPETITORS_FOUND_FILE = DATA_DIR / "competitors_found.json"
+MANUAL_URLS_FILE = DATA_DIR / "manual_urls.json"
 
 HEADERS = {
     "User-Agent": (
@@ -35,17 +34,22 @@ BRAND_URLS = {
     "Veldoris": "https://velldoris.net",
     "Bravo": "https://dveribravo.ru",
     "ProfilDoors": "https://profildoors.ru",
-    "Albero": "https://albero-doors.ru",
+    "Albero": "https://alberodveri.ru",
 }
 
 BRAND_ALIASES = {
-    "юркас": "Yurkas", "yurkas": "Yurkas",
+    "юркас": "Yurkas", "yurkas": "Yurkas", "vfd": "Yurkas",
     "портика": "Portika", "portika": "Portika",
     "двери нева": "Dveri Neva", "dverineva": "Dveri Neva", "neva": "Dveri Neva",
     "велдорис": "Veldoris", "veldoris": "Veldoris", "velldoris": "Veldoris",
     "браво": "Bravo", "bravo": "Bravo",
-    "profildoors": "ProfilDoors",
+    "profildoors": "ProfilDoors", "profiledoors": "ProfilDoors",
     "albero": "Albero", "альберо": "Albero",
+}
+
+MODEL_ALIASES = {
+    "basic 1": "Бэйсик 1",
+    "бэйсик 1": "Бэйсик 1",
 }
 
 CYR2LAT = {
@@ -69,6 +73,16 @@ WORD_MAP = {
     "кр": "KR", "бэйсик": "Basic",
 }
 
+PLAYWRIGHT_DOMAINS = (
+    "portika.ru",
+    "dverineva.ru",
+    "profildoors.ru",
+    "profiledoors.ru",
+)
+
+_PW = None
+_PW_BROWSER = None
+
 
 def normalize_text(v) -> str:
     return re.sub(r"\s+", " ", str(v or "").strip().lower().replace("ё", "е"))
@@ -77,6 +91,11 @@ def normalize_text(v) -> str:
 def canonical_brand(v) -> str:
     key = normalize_text(v)
     return BRAND_ALIASES.get(key, str(v or "").strip())
+
+
+def canonical_model_key(v) -> str:
+    t = normalize_text(v)
+    return MODEL_ALIASES.get(t, str(v or "").strip())
 
 
 def pretty_model(raw: str) -> str:
@@ -108,8 +127,7 @@ def pretty_model(raw: str) -> str:
         if len(out) >= 4:
             break
 
-    res = " ".join(out).strip()
-    return res[:24]
+    return " ".join(out).strip()[:24]
 
 
 def parse_price(raw) -> float | None:
@@ -133,6 +151,9 @@ def parse_price(raw) -> float | None:
 
 
 def compute_komplekt(item: dict) -> float:
+    if item.get("komplekt_is_total") and item.get("komplekt_site"):
+        return round(float(item["komplekt_site"]), 2)
+
     polotno = float(item.get("polotno") or 0)
     korobka = float(item.get("korobka") or 0)
     nalichnik = float(item.get("nalichnik") or 0)
@@ -157,13 +178,6 @@ def normalize_url(url: str) -> str:
     return url
 
 
-def is_root_url(url: str | None) -> bool:
-    if not url:
-        return True
-    p = urlparse(normalize_url(url))
-    return p.path.strip("/") == ""
-
-
 def is_excluded_image(url: str | None) -> bool:
     if not url:
         return True
@@ -179,6 +193,23 @@ def load_json_safe(path: Path):
         return None
 
 
+def load_manual_urls() -> dict:
+    raw = load_json_safe(MANUAL_URLS_FILE)
+    if not isinstance(raw, dict):
+        return {}
+    res = {}
+    for model_name, brands in raw.items():
+        if not isinstance(brands, dict):
+            continue
+        mkey = canonical_model_key(model_name)
+        res[mkey] = {}
+        for brand_name, url in brands.items():
+            if not url:
+                continue
+            res[mkey][canonical_brand(brand_name)] = str(url).strip()
+    return res
+
+
 def fetch_soup(url: str, timeout: int = 8) -> BeautifulSoup | None:
     try:
         r = requests.get(normalize_url(url), headers=HEADERS, timeout=timeout)
@@ -188,6 +219,90 @@ def fetch_soup(url: str, timeout: int = 8) -> BeautifulSoup | None:
     except requests.RequestException:
         pass
     return None
+
+
+def init_playwright():
+    global _PW, _PW_BROWSER
+    if _PW_BROWSER is not None:
+        return _PW_BROWSER
+    try:
+        from playwright.sync_api import sync_playwright
+        _PW = sync_playwright().start()
+        _PW_BROWSER = _PW.chromium.launch(headless=True)
+        return _PW_BROWSER
+    except Exception as exc:
+        print(f"[WARN] Playwright недоступен: {exc}")
+        return None
+
+
+def close_playwright():
+    global _PW, _PW_BROWSER
+    try:
+        if _PW_BROWSER is not None:
+            _PW_BROWSER.close()
+        if _PW is not None:
+            _PW.stop()
+    except Exception:
+        pass
+    _PW = None
+    _PW_BROWSER = None
+
+
+def fetch_with_playwright(url: str) -> BeautifulSoup | None:
+    browser = init_playwright()
+    if not browser:
+        return None
+    page = None
+    try:
+        page = browser.new_page(user_agent=HEADERS["User-Agent"])
+        page.route(
+            "**/*",
+            lambda route: route.abort()
+            if route.request.resource_type in ("image", "media", "font")
+            else route.continue_(),
+        )
+        page.goto(normalize_url(url), timeout=15000, wait_until="domcontentloaded")
+        page.wait_for_timeout(1800)
+
+        # Для Dveri Neva пробуем выбрать 800*2000, если есть кнопка размера
+        try:
+            for sel in ("text=800*2000", "text=800×2000", "button:has-text('800')"):
+                loc = page.locator(sel).first
+                if loc.count() > 0:
+                    loc.click(timeout=1500)
+                    page.wait_for_timeout(800)
+                    break
+        except Exception:
+            pass
+
+        html = page.content()
+        return BeautifulSoup(html, "html.parser")
+    except Exception as exc:
+        print(f"[WARN] Playwright ошибка {url}: {exc}")
+        return None
+    finally:
+        try:
+            if page:
+                page.close()
+        except Exception:
+            pass
+
+
+def get_soup_for_url(url: str) -> BeautifulSoup | None:
+    soup = fetch_soup(url)
+    domain = urlparse(normalize_url(url)).hostname or ""
+
+    def needs_pw():
+        return any(d in domain for d in PLAYWRIGHT_DOMAINS)
+
+    if needs_pw():
+        # для JS-сайтов сразу пробуем браузер, если статический HTML пуст или без цены
+        static_price = extract_price_from_soup(soup) if soup else None
+        if not soup or not static_price:
+            pw_soup = fetch_with_playwright(url)
+            if pw_soup:
+                return pw_soup
+    return soup
 
 
 def extract_price_from_soup(soup: BeautifulSoup) -> float | None:
@@ -203,7 +318,7 @@ def extract_price_from_soup(soup: BeautifulSoup) -> float | None:
         while stack:
             cur = stack.pop()
             if isinstance(cur, dict):
-                for k in ("price", "lowPrice"):
+                for k in ("price", "lowPrice", "highPrice"):
                     if k in cur:
                         v = parse_price(cur[k])
                         if v:
@@ -233,11 +348,44 @@ def extract_price_from_soup(soup: BeautifulSoup) -> float | None:
             v = parse_price(raw)
             if v:
                 return v
+
+    text = soup.get_text(" ", strip=True)
+    for pat in (
+        r"([\d\s]{4,10}(?:[.,]\d{2})?)\s*(?:₽|руб)",
+    ):
+        for m in re.finditer(pat, text, re.I):
+            ctx = text[max(0, m.start() - 25):m.end() + 25].lower()
+            if any(bad in ctx for bad in ("/мес", "в месяц", "кредит", "рассрочк", "доставка", "сплит")):
+                continue
+            v = parse_price(m.group(1))
+            if v:
+                return v
     return None
 
 
+def extract_image_from_soup(soup: BeautifulSoup, base_url: str) -> str:
+    if not soup:
+        return ""
+    og = soup.select_one('meta[property="og:image"]')
+    if og and og.get("content"):
+        cand = og["content"].strip()
+        if not is_excluded_image(cand):
+            return cand
+    for img in soup.select("main img, .product img, .product-detail img, img"):
+        if img and img.get("src"):
+            cand = img["src"].strip()
+            if cand.startswith("//"):
+                cand = "https:" + cand
+            elif cand.startswith("/"):
+                p = urlparse(base_url)
+                cand = f"{p.scheme}://{p.netloc}{cand}"
+            if not is_excluded_image(cand) and not cand.startswith("data:"):
+                return cand
+    return ""
+
+
 def scrape_yurkas_page(url: str) -> dict:
-    soup = fetch_soup(url)
+    soup = get_soup_for_url(url)
     if not soup:
         return {}
     out = {}
@@ -266,55 +414,49 @@ def scrape_yurkas_page(url: str) -> dict:
             out["nalichnik"] = v
             out["nalichnik_is_total"] = True
 
+    img = extract_image_from_soup(soup, url)
+    if img:
+        out["image_url"] = img
     return out
 
 
-def load_found_map() -> dict:
-    raw = load_json_safe(COMPETITORS_FOUND_FILE)
-    if not isinstance(raw, dict):
-        return {}
-    res = {}
-    for ym, brands in raw.items():
-        if str(ym).startswith("_") or not isinstance(brands, dict):
-            continue
-        y_norm = normalize_text(ym)
-        for bkey, data in brands.items():
-            if not isinstance(data, dict):
-                continue
-            res[(y_norm, canonical_brand(bkey))] = data
-    return res
-
-
-def update_item(seed_row: dict, found_map: dict) -> dict:
+def update_item(seed_row: dict, manual_urls: dict, prev_item: dict) -> dict:
     row = copy.deepcopy(seed_row)
+
+    # render_url (рендер сбоку) сохраняем из seed / предыдущего файла
+    if not row.get("render_url") and prev_item.get("render_url"):
+        row["render_url"] = prev_item["render_url"]
+
     row["brand"] = canonical_brand(row.get("brand"))
     row["model"] = pretty_model(row.get("model"))
 
-    ym = normalize_text(row.get("yurkas_model"))
+    y_model_key = canonical_model_key(row.get("yurkas_model"))
     brand = row["brand"]
-    found = found_map.get((ym, brand), {})
 
-    # URL: если нашли прямую карточку — ставим её; если нет — не удаляем сайт, а оставляем основной домен
-    found_url = str(found.get("url") or "").strip()
-    if found_url:
-        row["url"] = found_url
+    manual_url = manual_urls.get(y_model_key, {}).get(brand, "")
+    if manual_url:
+        row["url"] = manual_url
     elif not row.get("url"):
-        row["url"] = BRAND_URLS.get(brand, "")
+        row["url"] = ""
 
-    if found.get("title"):
-        row["model"] = pretty_model(found["title"])
+    # рендер/картинка из предыдущего запуска
+    if not row.get("image_url") and prev_item.get("image_url"):
+        row["image_url"] = prev_item["image_url"]
 
-    if found.get("image_url") and not is_excluded_image(found["image_url"]):
-        row["image_url"] = found["image_url"]
-
-    # По умолчанию цены из Excel считаются за 1 шт (умножаем на 2.5 и 5)
     row.setdefault("korobka_is_total", False)
     row.setdefault("nalichnik_is_total", False)
 
     status = "seeded"
 
-    if brand == "Yurkas" and row.get("url"):
-        scraped = scrape_yurkas_page(row["url"])
+    # если аналога нет (Bravo) — оставляем данные Excel/seed
+    if not manual_url:
+        row["update_status"] = "no_analog"
+        row["komplekt"] = compute_komplekt(row)
+        row["updated_at"] = datetime.now(timezone.utc).isoformat()
+        return row
+
+    if brand == "Yurkas":
+        scraped = scrape_yurkas_page(manual_url)
         if scraped.get("polotno"):
             row["polotno"] = scraped["polotno"]
             status = "parsed"
@@ -324,35 +466,46 @@ def update_item(seed_row: dict, found_map: dict) -> dict:
         if scraped.get("nalichnik"):
             row["nalichnik"] = scraped["nalichnik"]
             row["nalichnik_is_total"] = bool(scraped.get("nalichnik_is_total", True))
+        if scraped.get("image_url"):
+            row["image_url"] = scraped["image_url"]
 
-    elif brand != "Yurkas":
-        live_price = None
-        page_text = ""
-        if row.get("url"):
-            soup = fetch_soup(row["url"])
-            if soup:
-                page_text = soup.get_text(" ", strip=True).lower()
-                live_price = extract_price_from_soup(soup)
+    else:
+        soup = get_soup_for_url(manual_url)
+        live_price = extract_price_from_soup(soup) if soup else None
+        page_text = soup.get_text(" ", strip=True).lower() if soup else ""
+
+        if soup:
+            img = extract_image_from_soup(soup, manual_url)
+            if img:
+                row["image_url"] = img
 
         is_set_price = any(
             x in page_text
-            for x in ("цена комплекта", "готовый комплект", "в набор входит")
+            for x in (
+                "цена комплекта",
+                "готовый комплект",
+                "комплект двери",
+                "в набор входит",
+                "итого",
+            )
         )
 
         if live_price and is_set_price:
-            # Цена указана сразу за комплект — не умножаем коробку и наличник
+            row["komplekt_is_total"] = True
+            row["komplekt_site"] = live_price
             row["polotno"] = live_price
             row["korobka"] = 0
             row["nalichnik"] = 0
-            row["korobka_is_total"] = True
-            row["nalichnik_is_total"] = True
-            status = "set_price"
+            status = "parsed_set"
         elif live_price:
             row["polotno"] = live_price
             status = "parsed"
-        elif found.get("polotno"):
-            row["polotno"] = float(found["polotno"])
-            status = "partial_fallback"
+        else:
+            # fallback: оставляем прошлые значения, если сайт не отдал цену
+            for field in ("polotno", "korobka", "nalichnik", "dobor_100"):
+                if prev_item.get(field) is not None:
+                    row[field] = prev_item[field]
+            status = "fallback"
 
     row["komplekt"] = compute_komplekt(row)
     row["updated_at"] = datetime.now(timezone.utc).isoformat()
@@ -373,8 +526,25 @@ def run():
     if not seed_items:
         raise RuntimeError("Нет data/seed_items.json")
 
-    found_map = load_found_map()
-    fresh = [update_item(r, found_map) for r in seed_items]
+    prev_raw = load_json_safe(PRICES_FILE)
+    prev_items = prev_raw.get("items") if isinstance(prev_raw, dict) else []
+    prev_by_key = {}
+    for it in prev_items or []:
+        if not isinstance(it, dict):
+            continue
+        k = (canonical_model_key(it.get("yurkas_model")), canonical_brand(it.get("brand")))
+        prev_by_key[k] = it
+
+    manual_urls = load_manual_urls()
+    fresh = []
+    for seed_row in seed_items:
+        k = (
+            canonical_model_key(seed_row.get("yurkas_model")),
+            canonical_brand(seed_row.get("brand")),
+        )
+        fresh.append(update_item(seed_row, manual_urls, prev_by_key.get(k, {})))
+
+    close_playwright()
 
     now_utc = datetime.now(timezone.utc)
     msk_str = datetime.fromtimestamp(now_utc.timestamp() + 3 * 3600, tz=timezone.utc).strftime(
@@ -391,8 +561,8 @@ def run():
             "last_updated": msk_str,
             "last_updated_utc": now_utc.isoformat(),
             "update_schedule": "Ежедневно в 09:00 МСК (GitHub Actions)",
-            "set_formula_label": "Полотно + 2,5 × Коробка + 5 × Наличник",
-            "data_status": "Автообновление по расписанию",
+            "set_formula_label": "Полотно + 2,5 × Коробка + 5 × Наличник (добор не входит)",
+            "data_status": "Автообновление по ручным ссылкам",
         },
         "competitors": COMPETITORS_ORDER,
         "brand_urls": BRAND_URLS,

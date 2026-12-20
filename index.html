@@ -1106,9 +1106,9 @@
 
           // Рендер двери сбоку: сначала картинка со страницы конкурента, затем render_url из seed
           const rowRenderSrc =
-            item.image_url ||
             item.render_url ||
             (DATA.renders_by_pair && DATA.renders_by_pair[item.pair_id]) ||
+            item.image_url ||
             "";
           const rowRenderHtml = rowRenderSrc
             ? `<img class="row-render-thumb" src="${rowRenderSrc}" alt="${item.model || item.yurkas_model}" loading="lazy" />`

@@ -5,11 +5,11 @@
     "region": "Российская Федерация",
     "size": "800x2000",
     "currency": "RUB",
-    "last_updated": "20.12.2026 15:13 МСК",
-    "last_updated_utc": "2026-12-20T12:13:31.443010+00:00",
+    "last_updated": "21.12.2026 00:40 МСК",
+    "last_updated_utc": "2026-12-20T21:40:50.721426+00:00",
     "update_schedule": "Ежедневно в 09:00 МСК (GitHub Actions)",
-    "set_formula_label": "Полотно + 2,5 × Коробка + 5 × Наличник",
-    "data_status": "Автообновление по расписанию"
+    "set_formula_label": "Полотно + 2,5 × Коробка + 5 × Наличник (добор не входит)",
+    "data_status": "Автообновление по ручным ссылкам"
   },
   "competitors": [
     "Portika",
@@ -26,7 +26,7 @@
     "Veldoris": "https://velldoris.net",
     "Bravo": "https://dveribravo.ru",
     "ProfilDoors": "https://profildoors.ru",
-    "Albero": "https://albero-doors.ru"
+    "Albero": "https://alberodveri.ru"
   },
   "items": [
     {
@@ -45,7 +45,7 @@
       "komplekt": 17863.0,
       "source": "Excel",
       "url": "https://vfd-spb.ru/catalog/mezhkomnatnye-dveri/urban/urban_z/",
-      "image_url": "",
+      "image_url": "https://vfd-spb.ru/local/templates/vfd/dist/assets/img/logo-min.svg",
       "scrape": {
         "polotno": {
           "url": "https://vfd-spb.ru/catalog/mezhkomnatnye-dveri/urban/urban_z/",
@@ -66,7 +66,7 @@
       },
       "korobka_is_total": true,
       "nalichnik_is_total": true,
-      "updated_at": "2026-12-20T12:11:11.913405+00:00",
+      "updated_at": "2026-12-20T21:40:18.899389+00:00",
       "update_status": "parsed"
     },
     {
@@ -78,18 +78,20 @@
       "brand": "Portika",
       "is_ref": false,
       "model": "Porta 50 4 AB",
-      "polotno": 12640,
-      "korobka": 1200,
-      "nalichnik": 720,
+      "polotno": 8453.0,
+      "korobka": 0,
+      "nalichnik": 0,
       "dobor_100": 1154,
-      "komplekt": 19240.0,
+      "komplekt": 8453.0,
       "source": "Excel",
-      "url": "https://portika.ru",
-      "image_url": "",
+      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50-4-ab?modification=496",
+      "image_url": "https://portika.ru/assets/img/logo.png",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:13.198591+00:00",
-      "update_status": "seeded"
+      "komplekt_is_total": true,
+      "komplekt_site": 8453.0,
+      "updated_at": "2026-12-20T21:40:20.122247+00:00",
+      "update_status": "parsed_set"
     },
     {
       "pair_id": 1,
@@ -100,18 +102,18 @@
       "brand": "Dveri Neva",
       "is_ref": false,
       "model": "LAIN 4 Al.kr",
-      "polotno": 23270,
+      "polotno": 12642.0,
       "korobka": 1763,
       "nalichnik": 855,
       "dobor_100": 976,
-      "komplekt": 31952.5,
+      "komplekt": 21324.5,
       "source": "Excel",
-      "url": "https://dverineva.ru",
-      "image_url": "",
+      "url": "https://dverineva.ru/mejkomnatnie/pg-in9-belyy-emlayer/",
+      "image_url": "https://vk.com/rtrg?p=VK-RTRG-1719800-6xaFB",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:15.183151+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-20T21:40:23.330791+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 1,
@@ -121,19 +123,21 @@
       "segment": "Middle",
       "brand": "Veldoris",
       "is_ref": false,
-      "model": "Techno GOLD MV1",
-      "polotno": 15990.0,
-      "korobka": 990,
-      "nalichnik": 550,
+      "model": "Techno",
+      "polotno": 8900.0,
+      "korobka": 0,
+      "nalichnik": 0,
       "dobor_100": 660,
-      "komplekt": 21215.0,
+      "komplekt": 8900.0,
       "source": "Excel",
-      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_7376/",
-      "image_url": "https://static.techvd.ru/img/n/vd/VD082564/VD082564002_q75_r800x800.jpg",
+      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_800_2000_lr_4__41/",
+      "image_url": "https://www.velldoris.net/local/templates/main/dist/img/vector/logo.svg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:17.222431+00:00",
-      "update_status": "parsed"
+      "komplekt_is_total": true,
+      "komplekt_site": 8900.0,
+      "updated_at": "2026-12-20T21:40:24.456801+00:00",
+      "update_status": "parsed_set"
     },
     {
       "pair_id": 1,
@@ -154,8 +158,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:18.003449+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:24.456860+00:00"
     },
     {
       "pair_id": 1,
@@ -166,18 +170,20 @@
       "brand": "ProfilDoors",
       "is_ref": false,
       "model": "1Z",
-      "polotno": 16890,
-      "korobka": 1650,
-      "nalichnik": 920,
+      "polotno": 24602.0,
+      "korobka": 0,
+      "nalichnik": 0,
       "dobor_100": 1250,
-      "komplekt": 25615.0,
+      "komplekt": 24602.0,
       "source": "Demo",
-      "url": "https://profildoors.ru",
-      "image_url": "",
+      "url": "https://profiledoors.ru/mezhkomnatnaya-dver/model-1se-vykras-pod-zakaz",
+      "image_url": "https://profiledoors.ru/img/logo/nav-log.png",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:19.005865+00:00",
-      "update_status": "seeded"
+      "komplekt_is_total": true,
+      "komplekt_site": 24602.0,
+      "updated_at": "2026-12-20T21:40:25.480777+00:00",
+      "update_status": "parsed_set"
     },
     {
       "pair_id": 1,
@@ -188,18 +194,18 @@
       "brand": "Albero",
       "is_ref": false,
       "model": "City Aria AL",
-      "polotno": 14200,
+      "polotno": 16769.0,
       "korobka": 1250,
       "nalichnik": 740,
       "dobor_100": 980,
-      "komplekt": 21025.0,
+      "komplekt": 23594.0,
       "source": "Demo",
-      "url": "https://albero-doors.ru",
-      "image_url": "",
+      "url": "https://xn--80acbhgcsz3aof5l.xn--p1ai/item_mdv__albero_styleline_emal___0_88933.html",
+      "image_url": "https://mc.yandex.ru/watch/90975389",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:21.213230+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-20T21:40:27.016201+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 2,
@@ -210,18 +216,18 @@
       "brand": "Yurkas",
       "is_ref": true,
       "model": "Urban 1 V",
-      "polotno": 17150,
-      "korobka": 1078,
-      "nalichnik": 648,
+      "polotno": 17150.0,
+      "korobka": 2695.0,
+      "nalichnik": 1620.0,
       "dobor_100": 941,
-      "komplekt": 23085.0,
+      "komplekt": 21465.0,
       "source": "Excel",
-      "url": "https://vfd-spb.ru",
-      "image_url": "",
-      "korobka_is_total": false,
-      "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:22.716699+00:00",
-      "update_status": "seeded"
+      "url": "https://vfd-spb.ru/catalog/mezhkomnatnye-dveri/urban/urban_1_v/",
+      "image_url": "https://vfd-spb.ru/local/templates/vfd/dist/assets/img/logo-min.svg",
+      "korobka_is_total": true,
+      "nalichnik_is_total": true,
+      "updated_at": "2026-12-20T21:40:27.985815+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 2,
@@ -232,18 +238,20 @@
       "brand": "Portika",
       "is_ref": false,
       "model": "Porta 58 4 AB",
-      "polotno": 13600,
-      "korobka": 1200,
-      "nalichnik": 720,
+      "polotno": 9275.0,
+      "korobka": 0,
+      "nalichnik": 0,
       "dobor_100": 1154,
-      "komplekt": 20200.0,
+      "komplekt": 9275.0,
       "source": "Excel",
-      "url": "https://portika.ru",
-      "image_url": "",
+      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-58-ab?modification=952",
+      "image_url": "https://portika.ru/assets/img/logo.png",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:23.986738+00:00",
-      "update_status": "seeded"
+      "komplekt_is_total": true,
+      "komplekt_site": 9275.0,
+      "updated_at": "2026-12-20T21:40:29.091909+00:00",
+      "update_status": "parsed_set"
     },
     {
       "pair_id": 2,
@@ -254,18 +262,18 @@
       "brand": "Dveri Neva",
       "is_ref": false,
       "model": "LAIN 4 Al.kr",
-      "polotno": 23270,
+      "polotno": 15344.0,
       "korobka": 1763,
       "nalichnik": 855,
       "dobor_100": 976,
-      "komplekt": 31952.5,
+      "komplekt": 24026.5,
       "source": "Excel",
-      "url": "https://dverineva.ru",
-      "image_url": "",
+      "url": "https://dverineva.ru/mejkomnatnie/pg-line-7-vayt-s-moldingom/",
+      "image_url": "https://vk.com/rtrg?p=VK-RTRG-1719800-6xaFB",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:26.029702+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-20T21:40:32.306776+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 2,
@@ -275,19 +283,21 @@
       "segment": "Middle",
       "brand": "Veldoris",
       "is_ref": false,
-      "model": "Techno Black 1 2P",
-      "polotno": 15990.0,
-      "korobka": 990,
-      "nalichnik": 550,
+      "model": "Techno Black",
+      "polotno": 14990.0,
+      "korobka": 0,
+      "nalichnik": 0,
       "dobor_100": 660,
-      "komplekt": 21215.0,
+      "komplekt": 14990.0,
       "source": "Excel",
-      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_11729/",
-      "image_url": "https://static.techvd.ru/img/n/vd/VD01379225/VD01379225001_q75_r800x800.jpg",
+      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_1959/",
+      "image_url": "https://www.velldoris.net/local/templates/main/dist/img/vector/logo.svg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:27.778231+00:00",
-      "update_status": "parsed"
+      "komplekt_is_total": true,
+      "komplekt_site": 14990.0,
+      "updated_at": "2026-12-20T21:40:34.189186+00:00",
+      "update_status": "parsed_set"
     },
     {
       "pair_id": 2,
@@ -308,8 +318,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:28.564241+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:34.189250+00:00"
     },
     {
       "pair_id": 2,
@@ -326,12 +336,12 @@
       "dobor_100": 1250,
       "komplekt": 27625.0,
       "source": "Demo",
-      "url": "https://profildoors.ru",
-      "image_url": "",
+      "url": "https://profildoors.ru/catalog-orange/seriya_pe_o/12pe_o/?color=white&glass_color=Not%20selected",
+      "image_url": "https://profildoors.ru/upload/dev2fun.imagecompress/webp/images/r-logo-mobile.webp",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:29.911658+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-20T21:40:38.883778+00:00",
+      "update_status": "fallback"
     },
     {
       "pair_id": 2,
@@ -342,18 +352,18 @@
       "brand": "Albero",
       "is_ref": false,
       "model": "City LAIN",
-      "polotno": 15400,
+      "polotno": 16769.0,
       "korobka": 1250,
       "nalichnik": 740,
       "dobor_100": 980,
-      "komplekt": 22225.0,
+      "komplekt": 23594.0,
       "source": "Demo",
-      "url": "https://albero-doors.ru",
-      "image_url": "",
+      "url": "https://xn--80acbhgcsz3aof5l.xn--p1ai/item_mdv__albero_styleline_emal___0_90662.html",
+      "image_url": "https://mc.yandex.ru/watch/90975389",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:32.056729+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-20T21:40:40.423567+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 3,
@@ -364,18 +374,18 @@
       "brand": "Yurkas",
       "is_ref": true,
       "model": "Basic 1",
-      "polotno": 9314,
-      "korobka": 1078,
-      "nalichnik": 648,
+      "polotno": 10689.0,
+      "korobka": 2695.0,
+      "nalichnik": 1620.0,
       "dobor_100": 941,
-      "komplekt": 15249.0,
+      "komplekt": 15004.0,
       "source": "Excel",
-      "url": "https://vfd-spb.ru",
-      "image_url": "",
-      "korobka_is_total": false,
-      "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:33.649282+00:00",
-      "update_status": "seeded"
+      "url": "https://vfd-spb.ru/catalog/mezhkomnatnye-dveri/basic/basic_1/",
+      "image_url": "https://vfd-spb.ru/local/templates/vfd/dist/assets/img/logo-min.svg",
+      "korobka_is_total": true,
+      "nalichnik_is_total": true,
+      "updated_at": "2026-12-20T21:40:41.472809+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 3,
@@ -386,18 +396,20 @@
       "brand": "Portika",
       "is_ref": false,
       "model": "Porta 50 1 V",
-      "polotno": 11424,
-      "korobka": 1200,
-      "nalichnik": 720,
+      "polotno": 8269.0,
+      "korobka": 0,
+      "nalichnik": 0,
       "dobor_100": 1154,
-      "komplekt": 18024.0,
+      "komplekt": 8269.0,
       "source": "Excel",
-      "url": "https://portika.ru",
-      "image_url": "",
+      "url": "https://portika.ru/mezhkomnatnyie-dveri/polipropilen-(monochrome)/seriya-porta-z/porta-50.1-b?modification=909",
+      "image_url": "https://portika.ru/assets/img/logo.png",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:34.530772+00:00",
-      "update_status": "seeded"
+      "komplekt_is_total": true,
+      "komplekt_site": 8269.0,
+      "updated_at": "2026-12-20T21:40:42.498080+00:00",
+      "update_status": "parsed_set"
     },
     {
       "pair_id": 3,
@@ -408,18 +420,18 @@
       "brand": "Dveri Neva",
       "is_ref": false,
       "model": "LAIN 4 ABS",
-      "polotno": 16670,
+      "polotno": 13456.0,
       "korobka": 1763,
       "nalichnik": 855,
       "dobor_100": 976,
-      "komplekt": 25352.5,
+      "komplekt": 22138.5,
       "source": "Excel",
-      "url": "https://dverineva.ru",
-      "image_url": "",
+      "url": "https://dverineva.ru/mejkomnatnie/pg-line-1-kapuchino/",
+      "image_url": "https://vk.com/rtrg?p=VK-RTRG-1719800-6xaFB",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:36.431550+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-20T21:40:44.479031+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 3,
@@ -429,19 +441,21 @@
       "segment": "Эконом",
       "brand": "Veldoris",
       "is_ref": false,
-      "model": "Galant H1",
-      "polotno": 9990.0,
-      "korobka": 990,
-      "nalichnik": 550,
+      "model": "Galant",
+      "polotno": 11990.0,
+      "korobka": 0,
+      "nalichnik": 0,
       "dobor_100": 660,
-      "komplekt": 15215.0,
+      "komplekt": 11990.0,
       "source": "Excel",
-      "url": "https://velldoris.net/catalog/mezhkomnatnye-dveri/_9742/",
-      "image_url": "https://static.techvd.ru/img/n/vd/VD1301531/VD1301531002_q75_r800x800.jpg",
+      "url": "https://www.velldoris.net/catalog/mezhkomnatnye-dveri/_6142/",
+      "image_url": "https://www.velldoris.net/local/templates/main/dist/img/vector/logo.svg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:38.317343+00:00",
-      "update_status": "parsed"
+      "komplekt_is_total": true,
+      "komplekt_site": 11990.0,
+      "updated_at": "2026-12-20T21:40:45.556370+00:00",
+      "update_status": "parsed_set"
     },
     {
       "pair_id": 3,
@@ -462,8 +476,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:39.084099+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:45.556419+00:00"
     },
     {
       "pair_id": 3,
@@ -480,12 +494,12 @@
       "dobor_100": 1100,
       "komplekt": 21625.0,
       "source": "Demo",
-      "url": "https://profildoors.ru",
-      "image_url": "",
+      "url": "https://profildoors.ru/catalog-orange/seriya_pe_o/16pe_o/?color=white&glass_color=Not%20selected",
+      "image_url": "https://profildoors.ru/upload/dev2fun.imagecompress/webp/images/r-logo-mobile.webp",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:40.058870+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-20T21:40:49.824843+00:00",
+      "update_status": "fallback"
     },
     {
       "pair_id": 3,
@@ -496,18 +510,18 @@
       "brand": "Albero",
       "is_ref": false,
       "model": "Gladkoe ABS",
-      "polotno": 9850,
+      "polotno": 17385.0,
       "korobka": 1090,
       "nalichnik": 650,
       "dobor_100": 840,
-      "komplekt": 15825.0,
+      "komplekt": 23360.0,
       "source": "Demo",
-      "url": "https://albero-doors.ru",
-      "image_url": "",
+      "url": "https://www.alberodveri.ru/katalog-tovarov/mezhkomnatnyie-dveri/dveri-emal/kollekcziya-line/lajn-2",
+      "image_url": "https://www.alberodveri.ru/images/site/Лого горизонтальный 195.png",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:41.981451+00:00",
-      "update_status": "seeded"
+      "updated_at": "2026-12-20T21:40:50.691768+00:00",
+      "update_status": "parsed"
     },
     {
       "pair_id": 4,
@@ -524,12 +538,12 @@
       "dobor_100": 941,
       "komplekt": 19314.0,
       "source": "Excel",
-      "url": "https://vfd-spb.ru",
+      "url": "",
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:43.403643+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.691820+00:00"
     },
     {
       "pair_id": 4,
@@ -550,8 +564,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:44.595142+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.691842+00:00"
     },
     {
       "pair_id": 4,
@@ -572,8 +586,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:46.415417+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.691872+00:00"
     },
     {
       "pair_id": 4,
@@ -594,8 +608,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:56.431330+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.691892+00:00"
     },
     {
       "pair_id": 4,
@@ -616,8 +630,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:57.431137+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.691911+00:00"
     },
     {
       "pair_id": 4,
@@ -638,8 +652,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:11:58.439680+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.691927+00:00"
     },
     {
       "pair_id": 4,
@@ -660,8 +674,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:00.723401+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.691941+00:00"
     },
     {
       "pair_id": 5,
@@ -678,12 +692,12 @@
       "dobor_100": 941,
       "komplekt": 16573.0,
       "source": "Excel",
-      "url": "https://vfd-spb.ru",
+      "url": "",
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:02.266994+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.691957+00:00"
     },
     {
       "pair_id": 5,
@@ -704,8 +718,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:03.811586+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.691972+00:00"
     },
     {
       "pair_id": 5,
@@ -726,8 +740,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:05.775331+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.691990+00:00"
     },
     {
       "pair_id": 5,
@@ -748,8 +762,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:15.791790+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692006+00:00"
     },
     {
       "pair_id": 5,
@@ -770,8 +784,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:16.884404+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692020+00:00"
     },
     {
       "pair_id": 5,
@@ -792,8 +806,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:17.886354+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692035+00:00"
     },
     {
       "pair_id": 5,
@@ -814,8 +828,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:20.249004+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692049+00:00"
     },
     {
       "pair_id": 6,
@@ -832,12 +846,12 @@
       "dobor_100": 574,
       "komplekt": 8532.0,
       "source": "Excel",
-      "url": "https://vfd-spb.ru",
+      "url": "",
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:21.844103+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692074+00:00"
     },
     {
       "pair_id": 6,
@@ -858,8 +872,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:23.221933+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692092+00:00"
     },
     {
       "pair_id": 6,
@@ -880,8 +894,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:25.236890+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692111+00:00"
     },
     {
       "pair_id": 6,
@@ -902,8 +916,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:35.252600+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692124+00:00"
     },
     {
       "pair_id": 6,
@@ -924,8 +938,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:36.368434+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692139+00:00"
     },
     {
       "pair_id": 6,
@@ -946,8 +960,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:37.361388+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692153+00:00"
     },
     {
       "pair_id": 6,
@@ -957,19 +971,19 @@
       "segment": "Эконом",
       "brand": "Albero",
       "is_ref": false,
-      "model": "Albero Megapolis",
-      "polotno": 5509.0,
+      "model": "Megapolis",
+      "polotno": 7450,
       "korobka": 1090,
       "nalichnik": 650,
       "dobor_100": 840,
-      "komplekt": 11484.0,
+      "komplekt": 13425.0,
       "source": "Demo",
-      "url": "https://xn--80acbhgcsz3aof5l.xn--p1ai/base_mdv_rudv_albero_megapolis____0.html",
+      "url": "https://albero-doors.ru",
       "image_url": "https://mc.yandex.ru/watch/90975389",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:38.592997+00:00",
-      "update_status": "partial_fallback"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692168+00:00"
     },
     {
       "pair_id": 7,
@@ -986,12 +1000,12 @@
       "dobor_100": 960,
       "komplekt": 20350.0,
       "source": "Demo",
-      "url": "https://vfd-spb.ru",
+      "url": "",
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:40.095462+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692186+00:00"
     },
     {
       "pair_id": 7,
@@ -1012,8 +1026,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:41.367115+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692201+00:00"
     },
     {
       "pair_id": 7,
@@ -1034,8 +1048,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:43.319251+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692219+00:00"
     },
     {
       "pair_id": 7,
@@ -1045,19 +1059,19 @@
       "segment": "Middle",
       "brand": "Veldoris",
       "is_ref": false,
-      "model": "Vhodnye Metallicheskie",
-      "polotno": 65100.0,
+      "model": "Smart Techno",
+      "polotno": 12300,
       "korobka": 990,
       "nalichnik": 550,
       "dobor_100": 660,
-      "komplekt": 70325.0,
+      "komplekt": 17525.0,
       "source": "Demo",
-      "url": "https://www.velldoris.net/catalog/vkhodnye-dveri/model/lab-5-smart-z6max/",
+      "url": "https://veldoris.ru",
       "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:44.561288+00:00",
-      "update_status": "partial_fallback"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692235+00:00"
     },
     {
       "pair_id": 7,
@@ -1078,8 +1092,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:46.157803+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692249+00:00"
     },
     {
       "pair_id": 7,
@@ -1100,8 +1114,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:46.913292+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692262+00:00"
     },
     {
       "pair_id": 7,
@@ -1122,8 +1136,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:49.162775+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692286+00:00"
     },
     {
       "pair_id": 8,
@@ -1140,12 +1154,12 @@
       "dobor_100": 960,
       "komplekt": 20350.0,
       "source": "Demo",
-      "url": "https://vfd-spb.ru",
+      "url": "",
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:50.696888+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692303+00:00"
     },
     {
       "pair_id": 8,
@@ -1166,8 +1180,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:51.887193+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692318+00:00"
     },
     {
       "pair_id": 8,
@@ -1188,8 +1202,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:53.820936+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692334+00:00"
     },
     {
       "pair_id": 8,
@@ -1199,19 +1213,19 @@
       "segment": "Middle",
       "brand": "Veldoris",
       "is_ref": false,
-      "model": "Vhodnye Metallicheskie",
-      "polotno": 77100.0,
+      "model": "Smart Techno",
+      "polotno": 12300,
       "korobka": 990,
       "nalichnik": 550,
       "dobor_100": 660,
-      "komplekt": 82325.0,
+      "komplekt": 17525.0,
       "source": "Demo",
-      "url": "https://www.velldoris.net/catalog/vkhodnye-dveri/model/piano-smart-2-0/",
+      "url": "https://veldoris.ru",
       "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:54.877056+00:00",
-      "update_status": "partial_fallback"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692348+00:00"
     },
     {
       "pair_id": 8,
@@ -1232,8 +1246,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:55.647707+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692362+00:00"
     },
     {
       "pair_id": 8,
@@ -1254,8 +1268,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:12:59.315348+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692375+00:00"
     },
     {
       "pair_id": 8,
@@ -1276,8 +1290,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:01.470888+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692387+00:00"
     },
     {
       "pair_id": 9,
@@ -1294,12 +1308,12 @@
       "dobor_100": 1120,
       "komplekt": 26025.0,
       "source": "Demo",
-      "url": "https://vfd-spb.ru",
+      "url": "",
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:03.072840+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692401+00:00"
     },
     {
       "pair_id": 9,
@@ -1320,8 +1334,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:04.763974+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692415+00:00"
     },
     {
       "pair_id": 9,
@@ -1342,8 +1356,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:06.800541+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692432+00:00"
     },
     {
       "pair_id": 9,
@@ -1353,19 +1367,19 @@
       "segment": "Middle+",
       "brand": "Veldoris",
       "is_ref": false,
-      "model": "Plintus Emal",
-      "polotno": 1750.0,
+      "model": "Latsio Emal",
+      "polotno": 16800,
       "korobka": 1180,
       "nalichnik": 690,
       "dobor_100": 890,
-      "komplekt": 8150.0,
+      "komplekt": 23200.0,
       "source": "Demo",
-      "url": "https://www.velldoris.net/catalog/plintus/pokrytie/pokrytie-emal/",
+      "url": "https://veldoris.ru",
       "image_url": "https://www.velldoris.net/upload/medialibrary/20b/20b526a32e24df548de85da9661303d4.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:08.021280+00:00",
-      "update_status": "partial_fallback"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692446+00:00"
     },
     {
       "pair_id": 9,
@@ -1386,8 +1400,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:09.117611+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692460+00:00"
     },
     {
       "pair_id": 9,
@@ -1408,8 +1422,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:10.197712+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692475+00:00"
     },
     {
       "pair_id": 9,
@@ -1430,8 +1444,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:12.344267+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692489+00:00"
     },
     {
       "pair_id": 10,
@@ -1448,12 +1462,12 @@
       "dobor_100": 941,
       "komplekt": 18335.0,
       "source": "Demo",
-      "url": "https://vfd-spb.ru",
+      "url": "",
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:13.837928+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692503+00:00"
     },
     {
       "pair_id": 10,
@@ -1474,8 +1488,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:15.197690+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692518+00:00"
     },
     {
       "pair_id": 10,
@@ -1496,8 +1510,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:17.084946+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692532+00:00"
     },
     {
       "pair_id": 10,
@@ -1518,8 +1532,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:27.109601+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692545+00:00"
     },
     {
       "pair_id": 10,
@@ -1540,8 +1554,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:28.105910+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692559+00:00"
     },
     {
       "pair_id": 10,
@@ -1562,8 +1576,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:29.083769+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692575+00:00"
     },
     {
       "pair_id": 10,
@@ -1584,8 +1598,8 @@
       "image_url": "",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-20T12:13:31.442991+00:00",
-      "update_status": "seeded"
+      "update_status": "no_analog",
+      "updated_at": "2026-12-20T21:40:50.692586+00:00"
     }
   ]
 }

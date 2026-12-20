@@ -366,21 +366,30 @@ def extract_price_from_soup(soup: BeautifulSoup) -> float | None:
 def extract_image_from_soup(soup: BeautifulSoup, base_url: str) -> str:
     if not soup:
         return ""
+    candidates = []
     og = soup.select_one('meta[property="og:image"]')
     if og and og.get("content"):
-        cand = og["content"].strip()
-        if not is_excluded_image(cand):
-            return cand
-    for img in soup.select("main img, .product img, .product-detail img, img"):
+        candidates.append(og["content"].strip())
+
+    for img in soup.select(
+        ".product-detail__gallery img, .product-gallery img, .gallery img, "
+        ".product img, .product-card img, main img"
+    ):
         if img and img.get("src"):
-            cand = img["src"].strip()
-            if cand.startswith("//"):
-                cand = "https:" + cand
-            elif cand.startswith("/"):
-                p = urlparse(base_url)
-                cand = f"{p.scheme}://{p.netloc}{cand}"
-            if not is_excluded_image(cand) and not cand.startswith("data:"):
-                return cand
+            candidates.append(img["src"].strip())
+
+    for cand in candidates:
+        if not cand or cand.startswith("data:"):
+            continue
+        low = cand.lower()
+        if any(bad in low for bad in ("logo", "icon", "sprite", "banner", "credit.jpg", "placeholder")):
+            continue
+        if cand.startswith("//"):
+            cand = "https:" + cand
+        elif cand.startswith("/"):
+            p = urlparse(base_url)
+            cand = f"{p.scheme}://{p.netloc}{cand}"
+        return cand
     return ""
 
 

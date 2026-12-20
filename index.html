@@ -746,7 +746,10 @@
       return (num >= 0 ? "+" : "") + (num * 100).toFixed(1) + "%";
     }
 
-      function computeKomplekt(item) {
+    function computeKomplekt(item) {
+      if (item.komplekt_is_total && item.komplekt_site) {
+        return Number(item.komplekt_site) || 0;
+      }
       const polotno = Number(item.polotno) || 0;
       const korobka = Number(item.korobka) || 0;
       const nalichnik = Number(item.nalichnik) || 0;
@@ -1055,7 +1058,7 @@
 
         const grpTd = document.createElement("td");
         grpTd.colSpan = showExtraCols ? 13 : 12;
-        const grpRenderSrc = p.ref.render_url || (DATA.renders_by_pair && DATA.renders_by_pair[p.ref.pair_id]) || "";
+        const grpRenderSrc = p.ref.image_url || p.ref.render_url || (DATA.renders_by_pair && DATA.renders_by_pair[p.ref.pair_id]) || "";
         const grpRenderHtml = grpRenderSrc
           ? `<img class="door-render-thumb" src="${grpRenderSrc}" alt="${p.ref.yurkas_model}" />`
           : "";
@@ -1092,8 +1095,8 @@
             ? "—"
             : `${diffRub > 0 ? "+" : ""}${Math.round(diffRub).toLocaleString("ru-RU")} ₽`;
 
-          let siteHtml = "—";
-          if (!isRef && item.url) {
+                    let siteHtml = "—";
+          if (item.url) {
             let host = item.url;
             try {
               host = new URL(item.url).hostname.replace(/^www\./, "");
@@ -1101,9 +1104,14 @@
             siteHtml = `<a class="comp-link" href="${item.url}" target="_blank" rel="noopener noreferrer" title="${item.url}">${host}</a>`;
           }
 
-          const rowRenderSrc = item.render_url || (DATA.renders_by_pair && DATA.renders_by_pair[item.pair_id]) || "";
-          const rowRenderHtml = (isRef && rowRenderSrc)
-            ? `<img class="row-render-thumb" src="${rowRenderSrc}" alt="${item.yurkas_model}" />`
+          // Рендер двери сбоку: сначала картинка со страницы конкурента, затем render_url из seed
+          const rowRenderSrc =
+            item.image_url ||
+            item.render_url ||
+            (DATA.renders_by_pair && DATA.renders_by_pair[item.pair_id]) ||
+            "";
+          const rowRenderHtml = rowRenderSrc
+            ? `<img class="row-render-thumb" src="${rowRenderSrc}" alt="${item.model || item.yurkas_model}" loading="lazy" />`
             : "";
 
           tr.innerHTML = `

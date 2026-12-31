@@ -5,8 +5,8 @@
     "region": "Российская Федерация",
     "size": "800x2000",
     "currency": "RUB",
-    "last_updated": "30.12.2026 16:39 МСК",
-    "last_updated_utc": "2026-12-30T13:39:24.122061+00:00",
+    "last_updated": "31.12.2026 16:52 МСК",
+    "last_updated_utc": "2026-12-31T13:52:16.009781+00:00",
     "update_schedule": "Ежедневно в 09:00 МСК (GitHub Actions)",
     "set_formula_label": "Полотно + 2,5 × Коробка + 5 × Наличник (добор не входит)",
     "data_status": "Автообновление по ручным ссылкам"
@@ -66,7 +66,7 @@
       },
       "korobka_is_total": true,
       "nalichnik_is_total": true,
-      "updated_at": "2026-12-30T13:38:43.834468+00:00",
+      "updated_at": "2026-12-31T13:51:41.825761+00:00",
       "update_status": "parsed"
     },
     {
@@ -90,7 +90,7 @@
       "nalichnik_is_total": false,
       "komplekt_is_total": true,
       "komplekt_site": 8453.0,
-      "updated_at": "2026-12-30T13:38:45.569256+00:00",
+      "updated_at": "2026-12-31T13:51:42.971763+00:00",
       "update_status": "parsed_set"
     },
     {
@@ -109,10 +109,10 @@
       "komplekt": 21324.5,
       "source": "Excel",
       "url": "https://dverineva.ru/mejkomnatnie/pg-in9-belyy-emlayer/",
-      "image_url": "https://dverineva.ru/upload/resize_cache/iblock/159/600_384_1/1593995fab43ac1e82dec2ef41b4a2aa.jpg",
+      "image_url": "https://dverineva.ru/upload/resize_cache/iblock/717/600_384_1/7178ddfe35b41033a171ed9776a600bf.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-30T13:38:49.340265+00:00",
+      "updated_at": "2026-12-31T13:51:46.259203+00:00",
       "update_status": "parsed"
     },
     {
@@ -136,7 +136,7 @@
       "nalichnik_is_total": false,
       "komplekt_is_total": true,
       "komplekt_site": 8900.0,
-      "updated_at": "2026-12-30T13:38:55.428875+00:00",
+      "updated_at": "2026-12-31T13:51:48.020148+00:00",
       "update_status": "parsed_set"
     },
     {
@@ -159,7 +159,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:38:55.428935+00:00"
+      "updated_at": "2026-12-31T13:51:48.020205+00:00"
     },
     {
       "pair_id": 1,
@@ -182,7 +182,7 @@
       "nalichnik_is_total": false,
       "komplekt_is_total": true,
       "komplekt_site": 24602.0,
-      "updated_at": "2026-12-30T13:38:56.379443+00:00",
+      "updated_at": "2026-12-31T13:51:49.102138+00:00",
       "update_status": "parsed_set"
     },
     {
@@ -204,7 +204,7 @@
       "image_url": "https://mc.yandex.ru/watch/90975389",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-30T13:38:57.920184+00:00",
+      "updated_at": "2026-12-31T13:51:50.327240+00:00",
       "update_status": "parsed"
     },
     {
@@ -226,7 +226,7 @@
       "image_url": "https://imageproxy.yurkas.by/1000x,q80,webp/https://app.yurkas.by/api/v1/standard-kit/picture/0196ed76-0074-7baf-87c5-ef6bc4af6a39",
       "korobka_is_total": true,
       "nalichnik_is_total": true,
-      "updated_at": "2026-12-30T13:38:58.850186+00:00",
+      "updated_at": "2026-12-31T13:51:51.125687+00:00",
       "update_status": "parsed"
     },
     {
@@ -250,7 +250,7 @@
       "nalichnik_is_total": false,
       "komplekt_is_total": true,
       "komplekt_site": 9275.0,
-      "updated_at": "2026-12-30T13:39:00.282751+00:00",
+      "updated_at": "2026-12-31T13:51:51.971022+00:00",
       "update_status": "parsed_set"
     },
     {
@@ -272,7 +272,7 @@
       "image_url": "https://dverineva.ru/upload/resize_cache/iblock/159/600_384_1/1593995fab43ac1e82dec2ef41b4a2aa.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-30T13:39:05.055014+00:00",
+      "updated_at": "2026-12-31T13:51:54.884451+00:00",
       "update_status": "parsed"
     },
     {
@@ -296,7 +296,7 @@
       "nalichnik_is_total": false,
       "komplekt_is_total": true,
       "komplekt_site": 14990.0,
-      "updated_at": "2026-12-30T13:39:06.404241+00:00",
+      "updated_at": "2026-12-31T13:51:56.182361+00:00",
       "update_status": "parsed_set"
     },
     {
@@ -319,7 +319,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:06.404301+00:00"
+      "updated_at": "2026-12-31T13:51:56.182415+00:00"
     },
     {
       "pair_id": 2,
@@ -340,7 +340,7 @@
       "image_url": "https://profildoors.ru/upload/dev2fun.imagecompress/webp/images/r-logo-mobile.webp",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-30T13:39:10.943315+00:00",
+      "updated_at": "2026-12-31T13:52:02.446101+00:00",
       "update_status": "fallback"
     },
     {
@@ -362,7 +362,7 @@
       "image_url": "https://mc.yandex.ru/watch/90975389",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-30T13:39:12.254714+00:00",
+      "updated_at": "2026-12-31T13:52:03.180730+00:00",
       "update_status": "parsed"
     },
     {
@@ -384,7 +384,7 @@
       "image_url": "https://imageproxy.yurkas.by/1000x,q80,webp/https://app.yurkas.by/api/v1/standard-kit/picture/0196edf9-c184-7195-af0d-4c55c9ee9902",
       "korobka_is_total": true,
       "nalichnik_is_total": true,
-      "updated_at": "2026-12-30T13:39:13.240064+00:00",
+      "updated_at": "2026-12-31T13:52:03.972693+00:00",
       "update_status": "parsed"
     },
     {
@@ -408,7 +408,7 @@
       "nalichnik_is_total": false,
       "komplekt_is_total": true,
       "komplekt_site": 8269.0,
-      "updated_at": "2026-12-30T13:39:14.709430+00:00",
+      "updated_at": "2026-12-31T13:52:04.840751+00:00",
       "update_status": "parsed_set"
     },
     {
@@ -427,10 +427,10 @@
       "komplekt": 22138.5,
       "source": "Excel",
       "url": "https://dverineva.ru/mejkomnatnie/pg-line-1-kapuchino/",
-      "image_url": "https://dverineva.ru/upload/resize_cache/iblock/376/600_384_1/376433e5ddfa20843f8884b1b14ca711.png",
+      "image_url": "https://dverineva.ru/upload/resize_cache/iblock/a6b/600_384_1/a6b9c8af9f1b5591090904d4d236a8f9.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-30T13:39:18.101834+00:00",
+      "updated_at": "2026-12-31T13:52:08.533028+00:00",
       "update_status": "parsed"
     },
     {
@@ -454,7 +454,7 @@
       "nalichnik_is_total": false,
       "komplekt_is_total": true,
       "komplekt_site": 11990.0,
-      "updated_at": "2026-12-30T13:39:19.131454+00:00",
+      "updated_at": "2026-12-31T13:52:09.953447+00:00",
       "update_status": "parsed_set"
     },
     {
@@ -477,7 +477,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:19.131509+00:00"
+      "updated_at": "2026-12-31T13:52:09.953500+00:00"
     },
     {
       "pair_id": 3,
@@ -498,7 +498,7 @@
       "image_url": "https://profildoors.ru/upload/dev2fun.imagecompress/webp/images/r-logo-mobile.webp",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-30T13:39:23.035075+00:00",
+      "updated_at": "2026-12-31T13:52:14.873340+00:00",
       "update_status": "fallback"
     },
     {
@@ -520,7 +520,7 @@
       "image_url": "https://www.alberodveri.ru/assets/images/products/265/451x342/f4312fad4b5345d924a1af0f1dcb6d8c47af725f.jpg",
       "korobka_is_total": false,
       "nalichnik_is_total": false,
-      "updated_at": "2026-12-30T13:39:24.095058+00:00",
+      "updated_at": "2026-12-31T13:52:15.985688+00:00",
       "update_status": "parsed"
     },
     {
@@ -543,7 +543,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095112+00:00"
+      "updated_at": "2026-12-31T13:52:15.985740+00:00"
     },
     {
       "pair_id": 4,
@@ -565,7 +565,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095138+00:00"
+      "updated_at": "2026-12-31T13:52:15.985760+00:00"
     },
     {
       "pair_id": 4,
@@ -587,7 +587,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095173+00:00"
+      "updated_at": "2026-12-31T13:52:15.985788+00:00"
     },
     {
       "pair_id": 4,
@@ -609,7 +609,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095200+00:00"
+      "updated_at": "2026-12-31T13:52:15.985808+00:00"
     },
     {
       "pair_id": 4,
@@ -631,7 +631,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095222+00:00"
+      "updated_at": "2026-12-31T13:52:15.985825+00:00"
     },
     {
       "pair_id": 4,
@@ -653,7 +653,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095243+00:00"
+      "updated_at": "2026-12-31T13:52:15.985841+00:00"
     },
     {
       "pair_id": 4,
@@ -675,7 +675,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095261+00:00"
+      "updated_at": "2026-12-31T13:52:15.985855+00:00"
     },
     {
       "pair_id": 5,
@@ -697,7 +697,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095280+00:00"
+      "updated_at": "2026-12-31T13:52:15.985872+00:00"
     },
     {
       "pair_id": 5,
@@ -719,7 +719,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095299+00:00"
+      "updated_at": "2026-12-31T13:52:15.985887+00:00"
     },
     {
       "pair_id": 5,
@@ -741,7 +741,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095322+00:00"
+      "updated_at": "2026-12-31T13:52:15.985906+00:00"
     },
     {
       "pair_id": 5,
@@ -763,7 +763,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095344+00:00"
+      "updated_at": "2026-12-31T13:52:15.985941+00:00"
     },
     {
       "pair_id": 5,
@@ -785,7 +785,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095362+00:00"
+      "updated_at": "2026-12-31T13:52:15.985957+00:00"
     },
     {
       "pair_id": 5,
@@ -807,7 +807,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095380+00:00"
+      "updated_at": "2026-12-31T13:52:15.985971+00:00"
     },
     {
       "pair_id": 5,
@@ -829,7 +829,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095397+00:00"
+      "updated_at": "2026-12-31T13:52:15.985985+00:00"
     },
     {
       "pair_id": 6,
@@ -851,7 +851,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095429+00:00"
+      "updated_at": "2026-12-31T13:52:15.986011+00:00"
     },
     {
       "pair_id": 6,
@@ -873,7 +873,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095450+00:00"
+      "updated_at": "2026-12-31T13:52:15.986029+00:00"
     },
     {
       "pair_id": 6,
@@ -895,7 +895,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095474+00:00"
+      "updated_at": "2026-12-31T13:52:15.986049+00:00"
     },
     {
       "pair_id": 6,
@@ -917,7 +917,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095493+00:00"
+      "updated_at": "2026-12-31T13:52:15.986064+00:00"
     },
     {
       "pair_id": 6,
@@ -939,7 +939,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095512+00:00"
+      "updated_at": "2026-12-31T13:52:15.986080+00:00"
     },
     {
       "pair_id": 6,
@@ -961,7 +961,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095529+00:00"
+      "updated_at": "2026-12-31T13:52:15.986094+00:00"
     },
     {
       "pair_id": 6,
@@ -983,7 +983,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095548+00:00"
+      "updated_at": "2026-12-31T13:52:15.986109+00:00"
     },
     {
       "pair_id": 7,
@@ -1005,7 +1005,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095571+00:00"
+      "updated_at": "2026-12-31T13:52:15.986129+00:00"
     },
     {
       "pair_id": 7,
@@ -1027,7 +1027,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095590+00:00"
+      "updated_at": "2026-12-31T13:52:15.986146+00:00"
     },
     {
       "pair_id": 7,
@@ -1049,7 +1049,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095613+00:00"
+      "updated_at": "2026-12-31T13:52:15.986164+00:00"
     },
     {
       "pair_id": 7,
@@ -1071,7 +1071,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095635+00:00"
+      "updated_at": "2026-12-31T13:52:15.986182+00:00"
     },
     {
       "pair_id": 7,
@@ -1093,7 +1093,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095653+00:00"
+      "updated_at": "2026-12-31T13:52:15.986197+00:00"
     },
     {
       "pair_id": 7,
@@ -1115,7 +1115,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095671+00:00"
+      "updated_at": "2026-12-31T13:52:15.986211+00:00"
     },
     {
       "pair_id": 7,
@@ -1137,7 +1137,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095688+00:00"
+      "updated_at": "2026-12-31T13:52:15.986226+00:00"
     },
     {
       "pair_id": 8,
@@ -1159,7 +1159,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095710+00:00"
+      "updated_at": "2026-12-31T13:52:15.986245+00:00"
     },
     {
       "pair_id": 8,
@@ -1181,7 +1181,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095728+00:00"
+      "updated_at": "2026-12-31T13:52:15.986260+00:00"
     },
     {
       "pair_id": 8,
@@ -1203,7 +1203,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095751+00:00"
+      "updated_at": "2026-12-31T13:52:15.986279+00:00"
     },
     {
       "pair_id": 8,
@@ -1225,7 +1225,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095770+00:00"
+      "updated_at": "2026-12-31T13:52:15.986295+00:00"
     },
     {
       "pair_id": 8,
@@ -1247,7 +1247,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095789+00:00"
+      "updated_at": "2026-12-31T13:52:15.986309+00:00"
     },
     {
       "pair_id": 8,
@@ -1269,7 +1269,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095809+00:00"
+      "updated_at": "2026-12-31T13:52:15.986323+00:00"
     },
     {
       "pair_id": 8,
@@ -1291,7 +1291,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095830+00:00"
+      "updated_at": "2026-12-31T13:52:15.986339+00:00"
     },
     {
       "pair_id": 9,
@@ -1313,7 +1313,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095849+00:00"
+      "updated_at": "2026-12-31T13:52:15.986354+00:00"
     },
     {
       "pair_id": 9,
@@ -1335,7 +1335,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095869+00:00"
+      "updated_at": "2026-12-31T13:52:15.986370+00:00"
     },
     {
       "pair_id": 9,
@@ -1357,7 +1357,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095888+00:00"
+      "updated_at": "2026-12-31T13:52:15.986385+00:00"
     },
     {
       "pair_id": 9,
@@ -1379,7 +1379,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095909+00:00"
+      "updated_at": "2026-12-31T13:52:15.986410+00:00"
     },
     {
       "pair_id": 9,
@@ -1401,7 +1401,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095927+00:00"
+      "updated_at": "2026-12-31T13:52:15.986426+00:00"
     },
     {
       "pair_id": 9,
@@ -1423,7 +1423,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095946+00:00"
+      "updated_at": "2026-12-31T13:52:15.986442+00:00"
     },
     {
       "pair_id": 9,
@@ -1445,7 +1445,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095976+00:00"
+      "updated_at": "2026-12-31T13:52:15.986456+00:00"
     },
     {
       "pair_id": 10,
@@ -1467,7 +1467,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.095995+00:00"
+      "updated_at": "2026-12-31T13:52:15.986472+00:00"
     },
     {
       "pair_id": 10,
@@ -1489,7 +1489,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.096015+00:00"
+      "updated_at": "2026-12-31T13:52:15.986488+00:00"
     },
     {
       "pair_id": 10,
@@ -1511,7 +1511,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.096037+00:00"
+      "updated_at": "2026-12-31T13:52:15.986504+00:00"
     },
     {
       "pair_id": 10,
@@ -1533,7 +1533,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.096055+00:00"
+      "updated_at": "2026-12-31T13:52:15.986518+00:00"
     },
     {
       "pair_id": 10,
@@ -1555,7 +1555,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.096073+00:00"
+      "updated_at": "2026-12-31T13:52:15.986532+00:00"
     },
     {
       "pair_id": 10,
@@ -1577,7 +1577,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.096092+00:00"
+      "updated_at": "2026-12-31T13:52:15.986548+00:00"
     },
     {
       "pair_id": 10,
@@ -1599,7 +1599,7 @@
       "korobka_is_total": false,
       "nalichnik_is_total": false,
       "update_status": "no_analog",
-      "updated_at": "2026-12-30T13:39:24.096108+00:00"
+      "updated_at": "2026-12-31T13:52:15.986560+00:00"
     }
   ]
 }
